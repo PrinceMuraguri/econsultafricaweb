@@ -65,7 +65,8 @@ const App = () => (
             {/* Single, app-wide mount — fires on any Pro surface when proMode === 'demo' */}
             <DemoOnboardingModal />
             <Routes>
-              <Route path="/" element={<OurPhilosophy />} />
+              <Route path="/" element={<Index />} />
+              <Route path="/why-econsult" element={<OurPhilosophy />} />
               <Route path="/forecast-arena" element={<ForecastArena />} />
               <Route path="/polls" element={<Polls />} />
               <Route path="/world-cup-2026" element={<WorldCup2026 />} />

@@ -54,15 +54,17 @@ export default function MwananchiTaxSentimentSurvey() {
           Mwananchi Tax Sentiment Index Survey
         </h1>
         <p className="mt-4 text-muted-foreground">
-          One of Kenya&apos;s largest independent studies on how citizens experience
-          taxation and the public services it funds. Your answers feed directly into the
-          Mwananchi Tax Sentiment Index.
+          Every Kenyan has their own experience with taxes and public services. By
+          sharing yours, you&apos;re helping build the Mwananchi Tax Sentiment
+          Index—an independent national study exploring how people experience
+          taxation and the services it helps fund.
         </p>
         <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-          <li>• Takes roughly 8–12 minutes.</li>
-          <li>• You may skip any question and stop at any time.</li>
-          <li>• Responses are held securely by Econsult Africa and reported in aggregate.</li>
-          <li>• Open to respondents aged 18 and over.</li>
+          <li>• Takes about 8–12 minutes to complete.</li>
+          <li>• There are no right or wrong answers—we&apos;re interested in your honest views and experiences.</li>
+          <li>• You may skip any question or stop the survey at any time.</li>
+          <li>• Your responses are confidential, securely managed by Econsult Africa, and reported only in summary form.</li>
+          <li>• Open to Kenyan residents aged 18 years and above.</li>
         </ul>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button size="lg" onClick={() => setStarted(true)}>

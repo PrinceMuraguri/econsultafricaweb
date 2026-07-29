@@ -121,7 +121,7 @@ export default function InsightsPage() {
             <option value="">All countries</option>
             {countries.map((c: any) => (
               <option key={c.code} value={c.code} disabled={!c.is_live}>
-                {c.flag_emoji} {c.name}
+                <span className="flag-emoji">{c.flag_emoji}</span> {c.name}
                 {c.is_live ? "" : " · soon"}
               </option>
             ))}
@@ -254,7 +254,7 @@ export default function InsightsPage() {
                     : "border-dashed border-foreground/10 bg-foreground/[0.02] text-muted-foreground"
                 }`}
               >
-                <p className="text-2xl">{c.flag_emoji}</p>
+                <p className="flag-emoji text-2xl">{c.flag_emoji}</p>
                 <p className="mt-2 font-display text-sm font-semibold">{c.name}</p>
                 <p className="mt-0.5 text-[10px] uppercase tracking-widest text-muted-foreground">
                   {c.is_live ? "Live" : "Coming soon"}
@@ -402,7 +402,7 @@ function ArticleCard({ a, countries }: { a: any; countries: any[] }) {
           <ThemeIcon name=<ThemeIcon name={a.category?.icon} /> /> {a.category?.name ?? "Insight"}
         </span>
         <span className="text-muted-foreground">
-          {c?.flag_emoji} {a.country_code}
+          <span className="flag-emoji">{c?.flag_emoji}</span> {a.country_code}
         </span>
       </div>
       <h3 className="mt-3 font-display text-lg font-semibold leading-snug group-hover:text-arena-coral">

@@ -468,7 +468,7 @@ export default function Index() {
                 to={`${pPath("/insights")}?country=${c.code}`}
                 className="rounded-2xl border border-foreground/10 bg-white/70 p-4 text-left transition-colors hover:border-arena-coral/60"
               >
-                <p className="text-2xl">{c.flag_emoji}</p>
+                <p className="flag-emoji text-2xl">{c.flag_emoji}</p>
                 <p className="mt-2 font-display text-sm font-semibold">{c.name}</p>
                 <p className="mt-0.5 text-[10px] uppercase tracking-widest text-muted-foreground">
                   Live
@@ -479,7 +479,7 @@ export default function Index() {
                 key={c.code}
                 className="rounded-2xl border border-dashed border-foreground/10 bg-foreground/[0.02] p-4 text-left text-muted-foreground"
               >
-                <p className="text-2xl">{c.flag_emoji}</p>
+                <p className="flag-emoji text-2xl">{c.flag_emoji}</p>
                 <p className="mt-2 font-display text-sm font-semibold">{c.name}</p>
                 <p className="mt-0.5 text-[10px] uppercase tracking-widest text-muted-foreground">
                   Coming soon

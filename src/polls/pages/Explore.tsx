@@ -204,7 +204,7 @@ function PollCard({ poll, countries }: { poll: any; countries: any[] }) {
           <ThemeIcon name=<ThemeIcon name={poll.category?.icon} /> /> {poll.category?.name ?? "Theme"}
         </span>
         <span className="text-muted-foreground">
-          {country?.flag_emoji} {country?.name ?? poll.country_code}
+          <span className="flag-emoji">{country?.flag_emoji}</span> {country?.name ?? poll.country_code}
         </span>
       </div>
       <h3 className="mt-3 font-display text-base font-semibold leading-snug group-hover:text-arena-coral">

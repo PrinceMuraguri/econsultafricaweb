@@ -730,8 +730,7 @@ function paintItem(it,F){
   if(it.help) h+='<p class="helper">'+esc(it.help)+'</p>';
   h+=BUILD[it.kind](it);
   h+='<p class="err" id="err"></p>';
-  if(it.kind==="text"||it.kind==="textarea"||it.kind==="select")
-    h+='<button type="button" class="btn pri inlinenext" id="inlineNext">Continue →</button>';
+  h+='<button type="button" class="btn pri inlinenext" id="inlineNext">Continue →</button>';
   el.card.innerHTML=h;
   WIRE[it.kind](it);
   var inl=qs("#inlineNext");

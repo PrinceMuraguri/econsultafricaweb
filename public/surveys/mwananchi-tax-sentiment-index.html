@@ -681,7 +681,8 @@ function paintTrans(key,F){
 /* ---------- consent ---------- */
 function paintConsent(){
   el.back.style.visibility="visible";el.skip.style.display="none";
-  el.next.disabled=true;el.next.textContent="I agree, continue →";
+  el.next.classList.add("locked");el.next.setAttribute("aria-disabled","true");
+  el.next.textContent="I agree, continue →";
   el.card.innerHTML=eyeb("Consent")+
     '<h2 class="q">Before we begin, here\'s what you should know.</h2>'+
     '<p class="lead">Your responses are confidential. We\'ll combine your answers with thousands of others, and your name is removed before anyone analyses the results, so no individual can be identified in anything we publish.</p>'+
@@ -704,7 +705,8 @@ function paintConsent(){
   var box=qs("#cbox"), note=qs("#snote");
   function check(){
     if(box.scrollTop+box.clientHeight>=box.scrollHeight-12){
-      el.next.disabled=false;note.textContent="You may now continue.";note.classList.add("done");
+      el.next.classList.remove("locked");el.next.setAttribute("aria-disabled","false");
+      note.textContent="You may now continue.";note.classList.add("done");
     }
   }
   box.addEventListener("scroll",check);check();

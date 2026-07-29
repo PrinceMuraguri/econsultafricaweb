@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import {
+import { ThemeIcon } from "@/polls/components/theme-icon";
   getArticle,
   getIndex,
   getRanking,
@@ -72,7 +73,7 @@ export default function ArticlePage() {
 
         <header className="mt-6">
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-            {(article.category as any)?.icon ?? ""} {(article.category as any)?.name ?? "Insight"}
+            <ThemeIcon name=<ThemeIcon name={(article.category as any)?.icon} /> /> {(article.category as any)?.name ?? "Insight"}
             {article.country_code ? ` · ${article.country_code}` : ""}
             {article.article_type ? ` · ${article.article_type}` : ""}
           </p>

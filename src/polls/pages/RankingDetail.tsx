@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { getRanking } from "@/polls/lib/insights.functions";
+import { ThemeIcon } from "@/polls/components/theme-icon";
 
 export default function RankingDetail() {
   const { slug = "" } = useParams();
@@ -62,7 +63,7 @@ export default function RankingDetail() {
                 className="rounded-full px-2 py-0.5 font-medium"
                 style={{ background: `${r.category.color ?? "#888"}20`, color: r.category.color ?? "#888" }}
               >
-                {r.category.icon} {r.category.name}
+                <ThemeIcon name={r.category.icon} /> {r.category.name}
               </span>
             )}
             {r.country_code && <span className="text-muted-foreground">{r.country_code}</span>}

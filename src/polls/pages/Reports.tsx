@@ -7,6 +7,7 @@ import { PartnerBar } from "@/polls/components/partner-bar";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { listReports, listThemes } from "@/polls/lib/insights.functions";
+import { ThemeIcon } from "@/polls/components/theme-icon";
 
 function priceLabel(r: any) {
   if (r.access === "free" || !r.price_kes) return "Free";
@@ -94,7 +95,7 @@ export default function ReportsPage() {
                   : "border-border text-muted-foreground hover:text-foreground"
               }`}
             >
-              {t.icon} {t.name}
+              <ThemeIcon name={t.icon} /> {t.name}
             </button>
           ))}
         </div>
@@ -126,7 +127,7 @@ export default function ReportsPage() {
                           color: r.category.color ?? "#888",
                         }}
                       >
-                        {r.category.icon} {r.category.name}
+                        <ThemeIcon name={r.category.icon} /> {r.category.name}
                       </span>
                     )}
                     <span className="font-semibold">{priceLabel(r)}</span>

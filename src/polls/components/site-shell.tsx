@@ -11,6 +11,7 @@ import { CommandPalette, useCommandPalette } from "@/polls/components/command-pa
 import { CountrySelector } from "@/polls/components/country-selector";
 import { listThemes } from "@/polls/lib/insights.functions";
 import { pPath } from "@/polls/lib/paths";
+import { ThemeIcon } from "@/polls/components/theme-icon";
 
 const byType = [
   { to: "/insights", label: "Articles" },
@@ -78,7 +79,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                               to={`${pPath("/insights")}?category=${t.slug}`}
                               className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-muted"
                             >
-                              <span>{t.icon}</span>
+                              <span><ThemeIcon name={t.icon} /></span>
                               <span>{t.name}</span>
                             </Link>
                           </li>

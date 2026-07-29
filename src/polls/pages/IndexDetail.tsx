@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { getIndex } from "@/polls/lib/insights.functions";
+import { ThemeIcon } from "@/polls/components/theme-icon";
 
 const RANGES = [
   { key: "6m", label: "6 months", months: 6 },
@@ -81,7 +82,7 @@ export default function IndexDetail() {
                 className="rounded-full px-2 py-0.5 font-medium"
                 style={{ background: `${idx.category.color ?? "#888"}20`, color: idx.category.color ?? "#888" }}
               >
-                {idx.category.icon} {idx.category.name}
+                <ThemeIcon name={idx.category.icon} /> {idx.category.name}
               </span>
             )}
             {idx.country_code && (

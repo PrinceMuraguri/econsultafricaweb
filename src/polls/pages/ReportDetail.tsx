@@ -7,6 +7,7 @@ import { useAuth } from "@/polls/lib/auth-context";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { getReport, listReports } from "@/polls/lib/insights.functions";
+import { ThemeIcon } from "@/polls/components/theme-icon";
 
 export default function ReportDetail() {
   const { slug = "" } = useParams();
@@ -64,7 +65,7 @@ export default function ReportDetail() {
                     color: r.category.color ?? "#888",
                   }}
                 >
-                  {r.category.icon} {r.category.name}
+                  <ThemeIcon name={r.category.icon} /> {r.category.name}
                 </span>
               )}
               {r.country_code && (

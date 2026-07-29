@@ -6,6 +6,7 @@ import { PartnerBar } from "@/polls/components/partner-bar";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { listRankings } from "@/polls/lib/insights.functions";
+import { ThemeIcon } from "@/polls/components/theme-icon";
 
 export default function RankingsPage() {
   const { data: rankings = [] } = useQuery({ queryKey: ["rankings"], queryFn: () => listRankings() });
@@ -38,7 +39,7 @@ export default function RankingsPage() {
                       className="rounded-full px-2 py-0.5 font-medium"
                       style={{ background: `${r.category.color ?? "#888"}20`, color: r.category.color ?? "#888" }}
                     >
-                      {r.category.icon} {r.category.name}
+                      <ThemeIcon name={r.category.icon} /> {r.category.name}
                     </span>
                   )}
                   {r.is_sample && (

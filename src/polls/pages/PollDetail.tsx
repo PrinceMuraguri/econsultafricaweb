@@ -7,6 +7,7 @@ import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { useAuth } from "@/polls/lib/auth-context";
 import { getPollDetail } from "@/polls/lib/explore.functions";
+import { ThemeIcon } from "@/polls/components/theme-icon";
 
 export default function PollDetailPage() {
   const { slug = "" } = useParams();
@@ -55,7 +56,7 @@ export default function PollDetailPage() {
         <div className="mt-6 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-widest">
           {(poll as any).category?.name ? (
             <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-muted-foreground">
-              {(poll as any).category?.icon ?? ""} {(poll as any).category.name}
+              <ThemeIcon name=<ThemeIcon name={(poll as any).category?.icon} /> /> {(poll as any).category.name}
             </span>
           ) : null}
           <span className="text-muted-foreground">{(poll as any).country_code}</span>

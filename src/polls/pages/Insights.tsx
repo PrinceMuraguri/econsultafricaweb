@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/polls/lib/auth-context";
 import SEO from "@/components/SEO";
 import {
+import { ThemeIcon } from "@/polls/components/theme-icon";
   listFeaturedArticles,
   listArticles,
   listThemes,
@@ -145,7 +146,7 @@ export default function InsightsPage() {
               key={t.id}
               active={category === t.slug}
               onClick={() => update({ category: t.slug })}
-              label={`${t.icon ?? ""} ${t.name}`}
+              label={`${t.name}`}
             />
           ))}
         </div>
@@ -366,7 +367,7 @@ function FeaturedArticle({ a }: { a: any }) {
         </div>
         <div className="p-6 md:p-8">
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-            {a.category?.icon ?? ""} {a.category?.name ?? "Insight"}
+            <ThemeIcon name=<ThemeIcon name={a.category?.icon} /> /> {a.category?.name ?? "Insight"}
             {a.country_code ? ` · ${a.country_code}` : ""}
           </p>
           <h2 className="mt-2 font-display text-2xl font-bold leading-tight md:text-3xl group-hover:text-arena-coral">
@@ -398,7 +399,7 @@ function ArticleCard({ a, countries }: { a: any; countries: any[] }) {
     >
       <div className="flex items-center justify-between text-[10px] uppercase tracking-widest">
         <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-muted-foreground">
-          {a.category?.icon ?? ""} {a.category?.name ?? "Insight"}
+          <ThemeIcon name=<ThemeIcon name={a.category?.icon} /> /> {a.category?.name ?? "Insight"}
         </span>
         <span className="text-muted-foreground">
           {c?.flag_emoji} {a.country_code}
@@ -437,7 +438,7 @@ function IndexMiniCard({ ix }: { ix: any }) {
       className="group block w-[260px] shrink-0 snap-start rounded-2xl border border-foreground/10 bg-white p-4 transition-colors hover:border-arena-coral/60"
     >
       <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-        {ix.category?.icon ?? ""} {ix.category?.name ?? "Index"}
+        <ThemeIcon name=<ThemeIcon name={ix.category?.icon} /> /> {ix.category?.name ?? "Index"}
       </p>
       <p className="mt-1 font-display text-sm font-semibold leading-snug">{ix.name}</p>
       <div className="mt-2 flex items-baseline gap-2">
@@ -489,7 +490,7 @@ function RankingMiniCard({ r }: { r: any }) {
       className="group block rounded-2xl border border-foreground/10 bg-white/70 p-5 transition-colors hover:border-arena-coral/60"
     >
       <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-        {r.category?.icon ?? ""} {r.category?.name ?? "Ranking"}
+        <ThemeIcon name=<ThemeIcon name={r.category?.icon} /> /> {r.category?.name ?? "Ranking"}
       </p>
       <h3 className="mt-1 font-display text-base font-semibold leading-snug group-hover:text-arena-coral">
         {r.title}

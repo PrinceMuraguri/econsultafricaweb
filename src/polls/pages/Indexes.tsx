@@ -6,6 +6,7 @@ import { PartnerBar } from "@/polls/components/partner-bar";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { listIndexes } from "@/polls/lib/insights.functions";
+import { ThemeIcon } from "@/polls/components/theme-icon";
 
 export default function IndexesPage() {
   const { data: indexes = [] } = useQuery({ queryKey: ["indexes"], queryFn: () => listIndexes() });
@@ -52,7 +53,7 @@ function IndexCard({ idx }: { idx: any }) {
               className="rounded-full px-2 py-0.5 font-medium"
               style={{ background: `${idx.category.color ?? "#888"}20`, color: idx.category.color ?? "#888" }}
             >
-              {idx.category.icon} {idx.category.name}
+              <ThemeIcon name={idx.category.icon} /> {idx.category.name}
             </span>
           )}
           {idx.country_code && (

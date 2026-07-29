@@ -74,7 +74,7 @@ const App = () => (
               <Route path="/smt-vpay" element={<SmtVpay />} />
               <Route path="/section/smt-presentation" element={<SmtPresentation />} />
               <Route path="/smt-presentation" element={<SmtPresentation />} />
-              <Route path="/our-philosophy" element={<Navigate to="/" replace />} />
+              <Route path="/our-philosophy" element={<Navigate to="/why-econsult" replace />} />
               <Route path="/intelligence-marketplace" element={<IntelligenceMarketplace />} />
               <Route path="/kenya-2026" element={<Kenya2026 />} />
               <Route path="/insights" element={<Insights />} />

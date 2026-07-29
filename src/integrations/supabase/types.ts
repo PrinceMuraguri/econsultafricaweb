@@ -844,6 +844,487 @@ export type Database = {
           },
         ]
       }
+      pa_categories: {
+        Row: {
+          color: string | null
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      pa_feature_flags: {
+        Row: {
+          description: string | null
+          enabled: boolean
+          key: string
+          payload: Json
+          updated_at: string
+        }
+        Insert: {
+          description?: string | null
+          enabled?: boolean
+          key: string
+          payload?: Json
+          updated_at?: string
+        }
+        Update: {
+          description?: string | null
+          enabled?: boolean
+          key?: string
+          payload?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      pa_market_outcomes: {
+        Row: {
+          created_at: string
+          id: string
+          implied_probability: number
+          is_winning: boolean | null
+          label: string
+          market_id: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          implied_probability?: number
+          is_winning?: boolean | null
+          label: string
+          market_id: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          implied_probability?: number
+          is_winning?: boolean | null
+          label?: string
+          market_id?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_market_outcomes_market_id_fkey"
+            columns: ["market_id"]
+            isOneToOne: false
+            referencedRelation: "pa_markets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_markets: {
+        Row: {
+          category_id: string | null
+          closes_at: string | null
+          created_at: string
+          id: string
+          opens_at: string | null
+          prize_pool_kes: number
+          question: string
+          resolution_notes: string | null
+          resolution_source: string | null
+          resolves_at: string | null
+          slug: string
+          sponsor_logo_url: string | null
+          sponsor_name: string | null
+          status: Database["public"]["Enums"]["pa_market_status"]
+          summary: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category_id?: string | null
+          closes_at?: string | null
+          created_at?: string
+          id?: string
+          opens_at?: string | null
+          prize_pool_kes?: number
+          question: string
+          resolution_notes?: string | null
+          resolution_source?: string | null
+          resolves_at?: string | null
+          slug: string
+          sponsor_logo_url?: string | null
+          sponsor_name?: string | null
+          status?: Database["public"]["Enums"]["pa_market_status"]
+          summary?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string | null
+          closes_at?: string | null
+          created_at?: string
+          id?: string
+          opens_at?: string | null
+          prize_pool_kes?: number
+          question?: string
+          resolution_notes?: string | null
+          resolution_source?: string | null
+          resolves_at?: string | null
+          slug?: string
+          sponsor_logo_url?: string | null
+          sponsor_name?: string | null
+          status?: Database["public"]["Enums"]["pa_market_status"]
+          summary?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_markets_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "pa_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_organization_members: {
+        Row: {
+          created_at: string
+          id: string
+          organization_id: string
+          role: Database["public"]["Enums"]["pa_org_member_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          organization_id: string
+          role?: Database["public"]["Enums"]["pa_org_member_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          organization_id?: string
+          role?: Database["public"]["Enums"]["pa_org_member_role"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_organization_members_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "pa_organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_organizations: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database["public"]["Enums"]["pa_org_kind"]
+          logo_url: string | null
+          name: string
+          slug: string
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["pa_org_kind"]
+          logo_url?: string | null
+          name: string
+          slug: string
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["pa_org_kind"]
+          logo_url?: string | null
+          name?: string
+          slug?: string
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      pa_payout_requests: {
+        Row: {
+          admin_notes: string | null
+          amount_kes: number
+          created_at: string
+          id: string
+          mpesa_phone: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          amount_kes: number
+          created_at?: string
+          id?: string
+          mpesa_phone: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_notes?: string | null
+          amount_kes?: number
+          created_at?: string
+          id?: string
+          mpesa_phone?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      pa_polls: {
+        Row: {
+          category_id: string | null
+          closes_at: string | null
+          created_at: string
+          id: string
+          opens_at: string | null
+          question: string
+          reward_kes: number
+          slug: string
+          sponsor_logo_url: string | null
+          sponsor_name: string | null
+          status: Database["public"]["Enums"]["pa_poll_status"]
+          summary: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category_id?: string | null
+          closes_at?: string | null
+          created_at?: string
+          id?: string
+          opens_at?: string | null
+          question: string
+          reward_kes?: number
+          slug: string
+          sponsor_logo_url?: string | null
+          sponsor_name?: string | null
+          status?: Database["public"]["Enums"]["pa_poll_status"]
+          summary?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string | null
+          closes_at?: string | null
+          created_at?: string
+          id?: string
+          opens_at?: string | null
+          question?: string
+          reward_kes?: number
+          slug?: string
+          sponsor_logo_url?: string | null
+          sponsor_name?: string | null
+          status?: Database["public"]["Enums"]["pa_poll_status"]
+          summary?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_polls_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "pa_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_predictions: {
+        Row: {
+          confidence: number
+          created_at: string
+          id: string
+          is_resolved: boolean
+          market_id: string
+          outcome_id: string
+          points_awarded: number | null
+          stake: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          confidence: number
+          created_at?: string
+          id?: string
+          is_resolved?: boolean
+          market_id: string
+          outcome_id: string
+          points_awarded?: number | null
+          stake?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          confidence?: number
+          created_at?: string
+          id?: string
+          is_resolved?: boolean
+          market_id?: string
+          outcome_id?: string
+          points_awarded?: number | null
+          stake?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_predictions_market_id_fkey"
+            columns: ["market_id"]
+            isOneToOne: false
+            referencedRelation: "pa_markets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pa_predictions_outcome_id_fkey"
+            columns: ["outcome_id"]
+            isOneToOne: false
+            referencedRelation: "pa_market_outcomes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_profiles: {
+        Row: {
+          avatar_url: string | null
+          country: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          locale: string | null
+          persona: string | null
+          phone: string | null
+          region: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          country?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          locale?: string | null
+          persona?: string | null
+          phone?: string | null
+          region?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          country?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          locale?: string | null
+          persona?: string | null
+          phone?: string | null
+          region?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      pa_user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["pa_app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["pa_app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["pa_app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      pa_wallet_transactions: {
+        Row: {
+          amount_kes: number
+          created_at: string
+          id: string
+          kind: string
+          market_id: string | null
+          memo: string | null
+          payout_request_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount_kes: number
+          created_at?: string
+          id?: string
+          kind: string
+          market_id?: string | null
+          memo?: string | null
+          payout_request_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_kes?: number
+          created_at?: string
+          id?: string
+          kind?: string
+          market_id?: string | null
+          memo?: string | null
+          payout_request_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_wallet_transactions_market_id_fkey"
+            columns: ["market_id"]
+            isOneToOne: false
+            referencedRelation: "pa_markets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payout_transfers: {
         Row: {
           amount: number
@@ -2114,7 +2595,11 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      pa_app_role: "admin" | "moderator" | "user" | "sponsor" | "partner"
+      pa_market_status: "draft" | "open" | "closed" | "resolved" | "void"
+      pa_org_kind: "sponsor" | "partner" | "media" | "internal"
+      pa_org_member_role: "owner" | "admin" | "editor" | "viewer"
+      pa_poll_status: "draft" | "open" | "closed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -2241,6 +2726,12 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      pa_app_role: ["admin", "moderator", "user", "sponsor", "partner"],
+      pa_market_status: ["draft", "open", "closed", "resolved", "void"],
+      pa_org_kind: ["sponsor", "partner", "media", "internal"],
+      pa_org_member_role: ["owner", "admin", "editor", "viewer"],
+      pa_poll_status: ["draft", "open", "closed"],
+    },
   },
 } as const

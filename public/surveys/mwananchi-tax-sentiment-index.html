@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mwananchi Tax Sentiment Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   Econsult Africa brand tokens. Do not introduce colours outside this set.
+   =================================================================== */
+:root{
+  --blue:#004AAD; --orange:#FF6B00; --navy:#1B2A41; --midbl:#3E7BC6;
+  --grey:#6B7280; --ink:#1F2933; --ltblue:#E6F0FF; --ltgrey:#F2F4F7;
+  --pale:#FAFBFD; --rule:#D5DEEA; --white:#fff;
+  --good:#0F7B3F; --risk:#B42318; --warn:#B45309; --ltred:#FDECEA;
+  --head:58px; --bar:66px;
+  --ease:cubic-bezier(.22,.75,.28,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Poppins,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--pale);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+
+/* ---- ambient field: a few research icons drift behind the card, per screen ---- */
+#field{position:fixed;inset:0;z-index:0}
+#glow{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(58% 42% at 50% 40%,rgba(255,255,255,.96) 0%,rgba(250,251,253,.55) 55%,rgba(250,251,253,0) 100%)}
+
+/* ---- header ---- */
+header.top{position:fixed;top:0;left:0;right:0;height:var(--head);z-index:30;
+  display:flex;align-items:center;gap:16px;padding:0 clamp(14px,3vw,32px);
+  background:rgba(250,251,253,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.btxt{line-height:1.28;min-width:0}
+.btxt b{display:block;font-size:12.5px;font-weight:600;color:var(--navy);white-space:nowrap}
+.btxt span{display:block;font-size:9.5px;color:var(--grey);white-space:nowrap}
+.blogos{display:flex;align-items:center;gap:11px;padding-left:13px;border-left:1px solid var(--rule)}
+.blogos img{height:30px;width:auto;display:block}
+.top .sp{flex:1}
+.pmeta{text-align:right;line-height:1.35}
+.pmeta b{display:block;font-size:12px;font-weight:600;color:var(--navy)}
+.pmeta span{font-size:10.5px;color:var(--grey);font-variant-numeric:tabular-nums}
+.trackwrap{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--rule)}
+#track{height:100%;width:0;background:var(--orange);transition:width .5s var(--ease)}
+
+/* ---- stage ---- */
+#stage{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--head) + 14px) 16px calc(var(--bar) + 12px);perspective:1400px}
+.card{width:min(900px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--white);border:1px solid var(--rule);border-radius:6px;
+  padding:clamp(20px,2.6vw,32px) clamp(20px,3vw,38px);
+  box-shadow:0 1px 2px rgba(27,42,65,.05),0 14px 34px -16px rgba(27,42,65,.24),
+             0 48px 70px -55px rgba(27,42,65,.30)}
+.card::-webkit-scrollbar{width:5px}
+.card::-webkit-scrollbar-thumb{background:var(--rule);border-radius:5px}
+@keyframes inF{from{opacity:0;transform:translate3d(0,20px,-180px)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translate3d(0,-14px,110px)}to{opacity:1;transform:none}}
+.f{animation:inF .44s var(--ease) both}
+.b{animation:inB .38s var(--ease) both}
+
+/* ---- typography ---- */
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow b{font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+.eyebrow em{flex:1;height:1px;background:var(--rule)}
+h2.q{font-size:clamp(16.5px,1.9vw,20px);font-weight:600;line-height:1.36;color:var(--navy);
+  letter-spacing:-.004em}
+h2.big{font-size:clamp(22px,3.2vw,30px);line-height:1.24}
+.helper{font-size:12.5px;line-height:1.55;color:var(--grey);font-style:italic;margin-top:7px}
+p.lead{font-size:14px;line-height:1.62;color:var(--ink);margin-top:12px}
+p.lead.dim{color:var(--grey)}
+
+/* ---- options ---- */
+.opts{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:9px 13px;border:1px solid var(--rule);
+  border-radius:4px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s;
+  text-align:left;width:100%}
+.opt:hover{border-color:var(--midbl);background:var(--pale)}
+.opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dot{flex:0 0 auto;width:16px;height:16px;border:1.5px solid var(--rule);border-radius:50%;
+  margin-top:2px;position:relative;transition:border-color .15s}
+.dot.sq{border-radius:3px}
+.opt[aria-checked="true"],.opt[aria-pressed="true"]{border-color:var(--blue);background:var(--ltblue)}
+.opt[aria-checked="true"] .dot,.opt[aria-pressed="true"] .dot{border-color:var(--blue)}
+.opt[aria-checked="true"] .dot::after,.opt[aria-pressed="true"] .dot::after{
+  content:"";position:absolute;inset:3px;border-radius:50%;background:var(--blue)}
+.opt[aria-pressed="true"] .dot.sq::after{border-radius:1px;inset:2.5px}
+.opt .lb{font-size:13.5px;line-height:1.45}
+
+/* segmented control for short option sets */
+.seg{margin-top:16px;display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1 1 0;min-width:104px;padding:11px 12px;border:1px solid var(--rule);
+  background:#fff;border-radius:4px;font-size:13px;color:var(--ink);line-height:1.35;
+  transition:border-color .15s,background .15s,color .15s}
+.seg button:hover{border-color:var(--midbl);background:var(--pale)}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.seg button[aria-checked="true"]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:500}
+
+/* ---- free inputs ---- */
+.field{margin-top:16px}
+input.free,textarea.free,select.free{width:100%;font-size:14px;color:var(--ink);
+  padding:11px 13px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+textarea.free{min-height:96px;resize:vertical;line-height:1.6}
+input.free:focus,textarea.free:focus,select.free:focus{outline:none;border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(0,74,173,.12)}
+.err{font-size:12px;color:var(--risk);margin-top:6px;display:none}
+.err.on{display:block}
+.err.soft{color:var(--blue)}
+.enc{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--blue);font-weight:500}
+
+/* ---- matrix: reflows to stacked blocks on small screens ---- */
+.grid{margin-top:16px}
+.ghead,.grow{display:grid;grid-template-columns:var(--tc);gap:3px;align-items:center}
+.ghead{align-items:end;padding-bottom:8px}
+.ghead span{font-size:10px;font-weight:600;color:var(--navy);text-align:center;line-height:1.25}
+.ghead span:first-child{text-align:left}
+.grow{border-top:1px solid var(--rule);padding:7px 0}
+.grow .rl{font-size:13px;line-height:1.35;padding-right:10px}
+.gcell{display:flex;align-items:center;justify-content:center;background:none;border:none;
+  padding:6px 2px;cursor:pointer;border-radius:3px}
+.gcell:hover{background:var(--pale)}
+.gcell:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.gcell i{width:16px;height:16px;border:1.5px solid var(--rule);border-radius:50%;position:relative;
+  transition:border-color .15s;flex:0 0 auto}
+.gcell:hover i{border-color:var(--midbl)}
+.gcell[aria-checked="true"] i{border-color:var(--blue)}
+.gcell[aria-checked="true"] i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--blue)}
+.gcell em{display:none;font-style:normal;font-size:12px;margin-left:8px;line-height:1.3}
+.grow.done .rl{color:var(--blue);font-weight:500}
+
+/* ---- 0-10 stepped slider ---- */
+.srow{display:grid;grid-template-columns:26% 1fr 74px;gap:14px;align-items:center;
+  border-top:1px solid var(--rule);padding:11px 0}
+.srow .sl{font-size:13px;line-height:1.35}
+.strack{position:relative}
+.strack input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:none;
+  height:24px;cursor:pointer;display:block}
+.strack input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:var(--rule)}
+.strack input[type=range]::-moz-range-track{height:4px;border-radius:3px;background:var(--rule)}
+.strack input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;
+  border-radius:50%;background:var(--blue);border:2px solid #fff;margin-top:-7px;
+  box-shadow:0 1px 4px rgba(27,42,65,.3);transition:opacity .2s}
+.strack input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;
+  background:var(--blue);border:2px solid #fff;box-shadow:0 1px 4px rgba(27,42,65,.3)}
+/* no default anchor: the handle is invisible until the row is touched */
+.strack.untouched input[type=range]::-webkit-slider-thumb{opacity:0}
+.strack.untouched input[type=range]::-moz-range-thumb{opacity:0}
+.strack input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+.ticks{display:flex;justify-content:space-between;margin-top:-2px;padding:0 8px}
+.ticks span{font-size:8.5px;color:var(--rule)}
+.sends{display:flex;justify-content:space-between;font-size:9.5px;color:var(--grey);
+  letter-spacing:.06em;text-transform:uppercase;padding:0 2px;margin-bottom:8px}
+.sval{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.sval b{font-size:15px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums;min-width:20px;
+  text-align:right}
+.sval b.none{color:var(--rule);font-weight:400}
+.dk{font-size:10px;padding:4px 7px;border:1px solid var(--rule);border-radius:3px;background:#fff;
+  color:var(--grey);cursor:pointer;white-space:nowrap}
+.dk:hover{border-color:var(--midbl)}
+.dk[aria-pressed="true"]{background:var(--ltgrey);border-color:var(--grey);color:var(--navy);font-weight:500}
+
+/* ---- 100-point allocation ---- */
+.alloc{margin-top:16px}
+.arow{display:grid;grid-template-columns:1fr 132px;gap:12px;align-items:center;
+  border-top:1px solid var(--rule);padding:8px 0}
+.arow span{font-size:13px}
+.stepper{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.stepper button{width:26px;height:26px;border:1px solid var(--rule);border-radius:4px;background:#fff;
+  font-size:15px;color:var(--blue);line-height:1}
+.stepper button:hover{border-color:var(--blue);background:var(--ltblue)}
+.stepper button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.stepper input{width:52px;text-align:center;font-size:14px;padding:5px;border:1px solid var(--rule);
+  border-radius:4px;font-variant-numeric:tabular-nums}
+.atotal{display:flex;justify-content:space-between;align-items:center;margin-top:14px;
+  padding:11px 14px;background:var(--ltblue);border-radius:4px;font-size:13px}
+.atotal b{font-size:16px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+.atotal.over b{color:var(--risk)}
+.atotal.exact{background:#EAF6EE}.atotal.exact b{color:var(--good)}
+
+/* ---- transition + consent ---- */
+/* Section lockup, per Econsult Design 2: orange tracked kicker, full-width
+   orange rule, navy title, white ground. Never a dark page. */
+.card.trans{background:var(--white);border-color:var(--rule);
+  padding-top:clamp(26px,3.4vw,40px);padding-bottom:clamp(26px,3.4vw,40px)}
+.card.trans .eyebrow{display:block;margin-bottom:20px}
+.card.trans .eyebrow b{color:var(--orange);font-size:10px;letter-spacing:.22em}
+.card.trans .eyebrow em{display:block;width:100%;height:3px;margin-top:10px;background:var(--orange)}
+.card.trans h2{color:var(--navy)}
+.card.trans p.lead{color:var(--ink)}
+/* the welcome screen carries the two-tone rule used on Econsult covers */
+.card.welcome .eyebrow em{background:linear-gradient(90deg,var(--orange) 0 86px,var(--rule) 86px)}
+.card.welcome .stat div b{font-size:clamp(27px,3.1vw,34px)}
+.notice{background:var(--ltblue);border-left:3px solid var(--blue);border-radius:0 4px 4px 0;
+  padding:12px 15px;margin-top:14px;font-size:13px;line-height:1.55;color:var(--navy)}
+.consent{max-height:46vh;overflow-y:auto;border:1px solid var(--rule);border-radius:4px;
+  padding:18px 20px;margin-top:14px;background:var(--pale)}
+.consent h3{font-size:12px;font-weight:600;color:var(--navy);letter-spacing:.08em;
+  text-transform:uppercase;margin:16px 0 5px}
+.consent h3:first-child{margin-top:0}
+.consent p{font-size:13px;line-height:1.62;color:var(--ink)}
+.todo{background:#FEF6E7;border-left:3px solid var(--warn);padding:9px 12px;margin:8px 0;
+  font-size:12.5px;line-height:1.55;color:#7A4E06;border-radius:0 3px 3px 0}
+.todo b{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+.scrollnote{font-size:12px;color:var(--grey);margin-top:9px;display:flex;align-items:center;gap:7px}
+.scrollnote.done{color:var(--good)}
+
+/* ---- review / end ---- */
+.stat{display:flex;gap:26px;flex-wrap:wrap;margin:18px 0 4px}
+.stat div b{display:block;font-size:28px;font-weight:600;color:var(--blue);line-height:1;
+  font-variant-numeric:tabular-nums}
+.stat div span{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);
+  margin-top:6px;display:block}
+.answers{margin-top:16px;border-top:1px solid var(--rule);max-height:40vh;overflow-y:auto}
+.ans{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:12.5px;line-height:1.5}
+.ans .qt{flex:1;color:var(--grey)}
+.ans .av{flex:0 0 42%;color:var(--navy);font-weight:500}
+.ans .av.none{color:var(--grey);font-weight:400;font-style:italic}
+.dl{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.terminal{border-left:3px solid var(--risk);background:var(--ltred);padding:13px 16px;
+  border-radius:0 4px 4px 0;margin-top:14px;font-size:13px;line-height:1.6}
+
+/* ---- bottom bar ---- */
+.bar{position:fixed;bottom:0;left:0;right:0;height:var(--bar);z-index:30;display:flex;
+  align-items:center;gap:10px;padding:0 clamp(14px,3vw,32px);
+  background:rgba(250,251,253,.92);backdrop-filter:blur(10px);border-top:1px solid var(--rule)}
+.bar .sp{flex:1}
+.btn{font-size:13px;font-weight:500;padding:11px 22px;border-radius:4px;cursor:pointer;
+  transition:background .15s,opacity .15s;border:none}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:#003C8C}
+.btn.pri:disabled{background:var(--rule);color:var(--grey);cursor:not-allowed}
+.btn.gh{color:var(--grey);border:1px solid var(--rule);background:#fff}
+.btn.gh:hover{color:var(--navy);border-color:var(--midbl)}
+.btn.qt{color:var(--grey);font-size:12px;padding:11px 8px;background:none}
+.btn.qt:hover{color:var(--blue)}
+.btn.ac{background:var(--orange);color:#fff}.btn.ac:hover{background:#E85F00}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:760px){
+  :root{--head:54px;--bar:60px}
+  .btxt b{font-size:10.5px;white-space:normal;line-height:1.2}
+  .btxt span{display:none}
+  .blogos{gap:8px;padding-left:9px}
+  .blogos img{height:22px}
+  .pmeta b{font-size:10.5px}.pmeta span{font-size:9px}
+  .card{padding:18px 15px}
+  .ghead{display:none}
+  .grow{display:block;grid-template-columns:none;padding:11px 0}
+  .grow .rl{display:block;font-weight:500;color:var(--navy);margin-bottom:7px;padding:0}
+  .gcell{justify-content:flex-start;width:100%;padding:8px 10px;border:1px solid var(--rule);
+    border-radius:4px;margin-bottom:4px}
+  .gcell em{display:block}
+  .srow{grid-template-columns:1fr;gap:6px;padding:13px 0}
+  .srow .sl{font-weight:500;color:var(--navy)}
+  .sval{justify-content:space-between}
+  .arow{grid-template-columns:1fr;gap:6px}
+  .stepper{justify-content:flex-start}
+  .ans{flex-wrap:wrap}.ans .av{flex:1 0 100%}
+  .seg button{flex:1 1 100%}
+}
+@media (max-width:430px){
+  .btxt b{font-size:9.5px}
+  .blogos img{height:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  #field{display:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="field" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="btxt"><b>Forecast Arena Polls &amp; Predictions</b><span>Powered by Kenyan Wallstreet &amp; Econsult Africa</span></div>
+    <div class="blogos">
+      <img src="data:image/png;base64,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" alt="Econsult Africa">
+      <img src="data:image/png;base64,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" alt="The Kenyan Wall Street">
+    </div>
+  </div>
+  <div class="sp"></div>
+  <div class="pmeta"><b id="pSec">Mwananchi Tax Sentiment Index</b><span id="pSub">Ready to begin</span></div>
+  <div class="trackwrap"><div id="track"></div></div>
+</header>
+
+<main id="stage"><section class="card" id="card" aria-live="polite"></section></main>
+<p class="sr" id="announce" role="status" aria-live="polite"></p>
+
+<footer class="bar">
+  <button class="btn gh" id="back">← Back</button>
+  <div class="sp"></div>
+  <button class="btn qt" id="skip">Skip this one</button>
+  <button class="btn pri" id="next">Continue</button>
+</footer>
+
+<script>
+"use strict";
+/* ===================================================================
+   Mwananchi Tax Sentiment Index — Version 2
+   Online self-completion. Core module + one of three rotating modules.
+   Composite = six domains. Rotating and conditional items never score.
+   =================================================================== */
+
+/* ---------- shared option lists ---------- */
+var COUNTIES=["Baringo","Bomet","Bungoma","Busia","Elgeyo/Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi City","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita/Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"];
+var EDU=["No formal education","Primary incomplete","Primary complete","Secondary incomplete","Secondary complete","Certificate","Diploma","Bachelor's degree","Master's degree","Doctorate","Other"];
+var INCOME=["Under KES 10,000","KES 10,000 \u2013 30,000","KES 30,000 \u2013 50,000","KES 50,000 \u2013 100,000","KES 100,000 \u2013 250,000","KES 250,000 \u2013 500,000","KES 500,000 \u2013 800,000","KES 800,000 \u2013 1,000,000","KES 1,000,000 \u2013 1,500,000","KES 1,500,000 \u2013 2,000,000","Above KES 2,000,000","Prefer not to say"];
+var SERVICES=["Public healthcare","Public education","Roads and transport","Security","Water and sanitation","County government services","Digital government services"];
+var TAXLIST=["VAT on goods and services","PAYE","Fuel Levy","Housing Levy","SHIF deductions","Business taxes","County fees","Property rates","Excise taxes","Import duties","Other","Not sure"];
+
+/* ---------- items -------------------------------------------------
+   kind: single | multi | select | text | textarea | grid | slider | alloc
+   sec:  section key    t: seconds, used for the remaining-time estimate
+   idx:  true if the item scores into the MTSI composite
+   when: predicate on answers; controls conditional display
+   ------------------------------------------------------------------ */
+var ITEMS=[
+ {id:"CN2",sec:"consent",q:"Are you 18 years or older?",kind:"single",opts:["Yes","No"],
+  req:true,t:5,end:{"No":"age"}},
+
+ {id:"D1",sec:"about",q:"What is your full name?",kind:"text",req:true,t:12,pii:true,
+  reqMsg:"Please add your name so we can keep track of your response.",
+  help:"Used only to manage your response. It is removed before any data is analysed or published."},
+ {id:"D2",sec:"about",q:"What is your phone number?",kind:"text",t:10,pii:true,opt:true,
+  help:"Optional. Only if you are willing to be contacted about future rounds of this study."},
+ {id:"D3",sec:"about",q:"What is your email address?",kind:"text",t:12,pii:true,opt:true,
+  help:"Optional. Only if you are willing to be contacted about future rounds of this study.",
+  validate:"email"},
+ {id:"D4",sec:"about",q:"Which county do you currently live in?",kind:"select",opts:COUNTIES,t:15},
+ {id:"D5",sec:"about",q:"What is your age?",kind:"single",
+  opts:["18\u201324","25\u201334","35\u201344","45\u201354","55\u201364","65+"],t:8},
+ {id:"D6",sec:"about",q:"What is your gender?",kind:"single",
+  opts:["Male","Female","Prefer not to say"],t:6},
+ {id:"D7",sec:"about",q:"What is the highest level of education you have completed?",
+  kind:"select",opts:EDU,t:12},
+ {id:"D8",sec:"about",q:"Which of the following best describes your current employment status?",
+  kind:"single",opts:["Formal employment","Informal employment","Self-employed","Farmer","Student","Unemployed","Retired"],t:10},
+ {id:"D9",sec:"about",q:"What is your average monthly personal income?",kind:"select",opts:INCOME,t:12},
+ {id:"D10",sec:"about",q:"What is the total monthly income of your household?",kind:"select",opts:INCOME,t:12,
+  help:"Include income from everyone who contributes to your household."},
+
+ {id:"S1",sec:"screen",q:"Do you currently own or operate a business?",kind:"single",opts:["Yes","No"],t:8,
+  help:"For example a retail shop, an online business, a farm run for profit, a consultancy, a restaurant, manufacturing, or freelance work."},
+ {id:"S2",sec:"screen",q:"Do you personally own any land, house, apartment, commercial building or rental property?",
+  kind:"single",opts:["Yes","No"],t:8,help:"Include property owned jointly with a spouse or family member."},
+ {id:"S3",sec:"screen",q:"Does your household own a motor vehicle?",kind:"single",opts:["Yes","No"],t:8,
+  help:"Include a car, motorcycle, matatu, lorry or tuk-tuk used by your household."},
+
+ {id:"T1",sec:"taxes",q:"Which of the following taxes and government deductions have directly affected you or your household during the past 12 months?",
+  kind:"multi",opts:TAXLIST,t:30,idx:true,help:"Select all that apply."},
+ {id:"T2",sec:"taxes",q:"Compared with three years ago, would you say the overall taxes and government deductions affecting your household are:",
+  kind:"single",opts:["Much lower","Somewhat lower","About the same","Somewhat higher","Much higher"],t:8,idx:true},
+
+ {id:"BZ1",sec:"biz",when:function(a){return a.S1==="Yes";},
+  q:"Which of the following business taxes or fees have affected your business during the past 12 months?",
+  kind:"multi",opts:["Turnover tax","Corporation tax","VAT","Single business permit","County cess or produce levy","Withholding tax","Import duty","None of these","Not sure"],t:22},
+ {id:"BZ2",sec:"biz",when:function(a){return a.S1==="Yes";},
+  q:"How much do business taxes and fees affect your ability to operate or grow your business?",
+  kind:"single",opts:["Not at all","A little","Somewhat","A great deal","Not sure"],t:8},
+ {id:"PR1",sec:"prop",when:function(a){return a.S2==="Yes";},
+  q:"During the past 12 months, have you paid land rates, property rates or other county property charges?",
+  kind:"single",opts:["Yes","No","Not sure"],t:8},
+ {id:"PR2",sec:"prop",when:function(a){return a.S2==="Yes";},
+  q:"How would you rate the value you receive from your county government in return for those charges?",
+  kind:"single",opts:["Excellent","Good","Fair","Poor","Very poor","Don't know"],t:9},
+ {id:"VH1",sec:"veh",when:function(a){return a.S3==="Yes";},
+  q:"How much have fuel levies and vehicle-related taxes affected your household's transport costs during the past 12 months?",
+  kind:"single",opts:["Not at all","A little","Somewhat","A great deal","Not sure"],t:9},
+
+ {id:"H1",sec:"home",q:"Which of the following has had the greatest effect on your household finances during the past year?",
+  kind:"single",t:15,
+  opts:["Taxes","Inflation and the general cost of living","Food prices","Fuel prices","Housing costs","Interest rates or loan repayments","Unemployment or loss of income","Business conditions","Something else"]},
+ {id:"H2",sec:"home",q:"Compared with one year ago, how has your household's overall financial situation changed?",
+  kind:"single",opts:["Much better","Somewhat better","About the same","Somewhat worse","Much worse"],t:8,idx:true},
+ {id:"H3",sec:"home",q:"How easy is it for your household to meet its monthly living expenses?",
+  kind:"single",opts:["Very easy","Somewhat easy","Neither easy nor difficult","Somewhat difficult","Very difficult"],t:8,idx:true},
+ {id:"H4",sec:"home",q:"During the past 12 months, how much have taxes and government deductions affected your household's ability to save money?",
+  kind:"single",opts:["A great deal","A fair amount","A little","Not at all","Not sure"],t:8,idx:true},
+ {id:"H5",sec:"home",q:"During the past 12 months, how much have taxes and government deductions affected your household's ability to afford the following?",
+  kind:"grid",rows:["Food","Transport","Housing or rent","School expenses","Healthcare"],
+  cols:["Not at all","A little","Somewhat","A great deal","Not applicable"],t:30,idx:true},
+
+ {id:"P1",sec:"burden",q:"Overall, how would you describe the amount of taxes and government deductions affecting your household today?",
+  kind:"single",opts:["Much too low","Slightly too low","About right","Slightly too high","Much too high"],t:8,idx:true},
+ {id:"P2",sec:"burden",q:"If your household income stayed exactly the same, would the current level of taxation still feel affordable?",
+  kind:"single",opts:["Definitely yes","Probably yes","Probably no","Definitely no"],t:10,idx:true},
+
+ {id:"V1",sec:"services",q:"Thinking about the taxes and government deductions affecting your household, how would you rate the value you receive from each of the following public services?",
+  kind:"slider",rows:SERVICES,lo:"Very poor",hi:"Excellent",t:60,idx:true,
+  help:"Drag each handle, or use the arrow keys. Choose \u201cDon't know\u201d if you have no view."},
+ {id:"V2",sec:"services",q:"Which one improvement in public services would most increase your willingness to pay taxes?",
+  kind:"single",opts:SERVICES.concat(["Something else"]),t:15},
+
+ {id:"F1",sec:"fair",q:"In your opinion, how fair is Kenya's tax system overall?",
+  kind:"single",opts:["Very fair","Somewhat fair","Neither fair nor unfair","Somewhat unfair","Very unfair"],t:8,idx:true},
+ {id:"F2",sec:"fair",q:"How fairly do you think each of the following contributes to government revenue?",
+  kind:"grid",rows:["Wealthy individuals","Large businesses","Small businesses","Ordinary workers","Politicians and senior public officials"],
+  cols:["Far less than their fair share","Somewhat less","About their fair share","Somewhat more","Far more"],t:32,idx:true},
+
+ {id:"G1",sec:"gov",q:"How well do you think government performs in each of the following?",
+  kind:"grid",rows:["Managing tax revenue","Communicating tax decisions","Preventing waste","Reducing corruption","Delivering public services"],
+  cols:["Very well","Fairly well","Not very well","Not at all well","Not sure"],t:32,idx:true},
+
+ {id:"M1",sec:"paying",q:"Suppose public services improved significantly while the taxes affecting your household stayed the same. Would you be:",
+  kind:"single",opts:["Much more willing to support paying taxes","Somewhat more willing","No change","Somewhat less willing","Much less willing"],t:10,idx:true},
+ {id:"M2",sec:"paying",q:"Which statement comes closest to your own view?",kind:"single",t:15,idx:true,
+  opts:["Paying taxes is worthwhile if government uses the money well.","Paying taxes is worthwhile regardless of government performance.","Paying taxes is generally not worthwhile."]},
+
+ /* rotating module A */
+ {id:"A1",sec:"modA",mod:"A",q:"If government could improve one thing to make paying taxes feel more worthwhile, which would you choose?",
+  kind:"single",t:15,
+  opts:["Lower taxes","Reduce corruption","Improve healthcare","Improve education","Improve roads","Improve transparency about how taxes are spent","Improve tax administration","Something else"]},
+ {id:"A2",sec:"modA",mod:"A",q:"Imagine KSh 100 of your taxes. How would you allocate it?",
+  kind:"alloc",rows:["Healthcare","Education","Roads","Security","Water","Agriculture","Youth employment","Debt repayment"],total:100,t:90,
+  help:"Use the plus and minus buttons, or type a number. The total must come to 100."},
+ {id:"A3",sec:"modA",mod:"A",q:"In your opinion, which group should contribute more in taxes than they do now?",
+  kind:"single",opts:["Large corporations","High-income households","Small businesses","Everyone equally","No opinion"],t:12},
+
+ /* rotating module B */
+ {id:"K1",sec:"modB",mod:"B",q:"How well do you understand how taxes are collected and spent in Kenya?",
+  kind:"single",opts:["Very well","Somewhat well","Not very well","Not at all"],t:10},
+ {id:"K2",sec:"modB",mod:"B",q:"How easy or difficult is it to find out which taxes and fees you are supposed to pay?",
+  kind:"single",opts:["Very easy","Somewhat easy","Neither easy nor difficult","Somewhat difficult","Very difficult"],t:10},
+ {id:"K3",sec:"modB",mod:"B",q:"How easy or difficult is it to find out how government uses tax revenue?",
+  kind:"single",opts:["Very easy","Somewhat easy","Neither easy nor difficult","Somewhat difficult","Very difficult"],t:10},
+ {id:"K4",sec:"modB",mod:"B",q:"During the past 12 months, have you dealt with the Kenya Revenue Authority or a county revenue office?",
+  kind:"single",opts:["Yes","No","Not sure"],t:8},
+ {id:"K5",sec:"modB",mod:"B",when:function(a){return a.K4==="Yes";},
+  q:"How would you rate that experience?",kind:"single",
+  opts:["Excellent","Good","Fair","Poor","Very poor"],t:9},
+
+ /* rotating module C */
+ {id:"X1",sec:"modC",mod:"C",q:"Suppose government reduced taxes by 10%. This would require reducing spending on roads, healthcare and education. Would you support this?",
+  kind:"single",opts:["Definitely support","Probably support","Probably oppose","Definitely oppose"],t:20},
+ {id:"X2",sec:"modC",mod:"C",q:"Which would you prefer?",kind:"single",t:20,
+  opts:["Lower taxes with fewer public services","The current level of taxes and services","Higher taxes with substantially better public services"]},
+ {id:"X3",sec:"modC",mod:"C",q:"Over the next 12 months, do you expect the taxes affecting your household to:",
+  kind:"single",opts:["Increase","Remain about the same","Decrease"],t:10},
+ {id:"X4",sec:"modC",mod:"C",q:"Over the next 12 months, do you expect public services to:",
+  kind:"single",opts:["Improve","Remain about the same","Decline"],t:10},
+
+ {id:"Z1",sec:"final",q:"If you could change one thing about Kenya's tax system, what would it be?",
+  kind:"textarea",t:40,opt:true,help:"Optional. Answer in your own words, or continue."},
+ {id:"Z2",sec:"final",q:"Thinking about everything we have covered, which statement best describes your view?",
+  kind:"single",t:12,idx:true,
+  opts:["Kenyans are generally undertaxed.","The current level of taxation is about right.","Kenyans are somewhat overtaxed.","Kenyans are significantly overtaxed."]}
+];
+
+/* ---------- sections and their transition screens ---------- */
+var SECS={
+ consent:{name:"Before we begin"},
+ about:{name:"About you",trans:{k:"Getting started",h:"First, a little about you",
+   p:["These details help us understand how experiences differ across the country.",
+      "Your name and contact details are kept separate from your answers and removed before anything is published."]}},
+ screen:{name:"Your situation",trans:{k:"Getting started",h:"A few quick questions about your situation",
+   p:["These let us skip anything that doesn't apply to you, so the survey stays short."]}},
+ taxes:{name:"Your experiences",trans:{k:"Your experiences",h:"Now let's talk about your own experiences.",
+   p:["As you answer these questions, think about what you've personally experienced over the past year rather than what you've heard from others."]}},
+ biz:{name:"Your business",trans:{k:"Your experiences",h:"A few questions about your business",
+   p:["You mentioned you run a business, so these ones apply to you."]}},
+ prop:{name:"Your property",trans:{k:"Your experiences",h:"And a couple about property",
+   p:["You mentioned you own property, so these ones apply to you."]}},
+ veh:{name:"Getting around",trans:{k:"Your experiences",h:"One question about transport",
+   p:["You mentioned your household has a vehicle."]}},
+ home:{name:"Your household",trans:{k:"Your experiences",h:"Now, how the year has felt at home",
+   p:["Think about your own household over the past 12 months.",
+      "Every household is different, and there are no right or wrong answers here."]}},
+ burden:{name:"Your opinions",trans:{k:"Your opinions",h:"How does the overall level of tax feel to you?",
+   p:["Just two questions. Answer with whatever comes closest to your own sense of it."]}},
+ services:{name:"Public services",trans:{k:"Public services",h:"Taxes are only one side of the story.",
+   p:["Public services are where many people expect to see the impact of taxes.",
+      "In the next few questions, we'd like to understand how you experience those services."]}},
+ fair:{name:"Your observations",trans:{k:"Your observations",h:"Now, how the load is shared",
+   p:["People see fairness very differently, and that difference is exactly what we're trying to capture."]}},
+ gov:{name:"Your observations",trans:{k:"Your observations",h:"And how the money is handled",
+   p:["We're interested in what you've observed yourself, not what you think you ought to say."]}},
+ paying:{name:"Your opinions",trans:{k:"Your opinions",h:"A couple of questions about paying taxes in general",
+   p:["Again, there's no correct answer. Whatever you think is what we want to know."]}},
+ modA:{name:"Your priorities",trans:{k:"Your priorities",h:"Imagine you could influence government priorities.",
+   p:["There aren't any correct answers here.","We're simply interested in what matters most to you."]}},
+ modB:{name:"What you know",trans:{k:"What you know",h:"Now, what comes to mind when you think about taxes.",
+   p:["Everyone knows different amounts about how taxes work, and that's completely normal.",
+      "This isn't a test. We're simply interested in what you already know and believe."]}},
+ modC:{name:"Your priorities",trans:{k:"Your priorities",h:"A few trade-offs to weigh up",
+   p:["These have no correct answers either.","We just want to know how you'd balance things."]}},
+ final:{name:"Your hopes",trans:{k:"Your hopes",h:"Just a few final questions.",
+   p:["Thanks for staying with us.",
+      "Your responses are already helping paint a clearer picture of how Kenyans experience taxation."]}}
+};
+
+/* Conversational helper text, one line per item, italic beneath the question.
+   The questions themselves are untouched: neutrality lives in the question,
+   warmth lives here. Never more than two short sentences. */
+var HELP={
+ D9:"Some people find these questions personal. Your answers stay confidential, and your name is removed before anyone analyses the results.",
+ D10:"Include everyone who contributes to your household. Your answers stay confidential.",
+ T1:"Think about your own experience over the past year. Select all that apply.",
+ T2:"Your best estimate is fine. There's no need to be exact.",
+ BZ1:"Think about your own business over the past year. Select all that apply.",
+ BZ2:"Think about your own experience, even if it differs from other business owners you know.",
+ PR1:"Your best estimate is fine.",
+ PR2:"Think about what you've personally experienced over the past 12 months.",
+ VH1:"Think about your own household's experience over the past year.",
+ H1:"Think about your own household, even if your experience differs from what you hear from others.",
+ H2:"Think about what you've personally experienced over the past 12 months.",
+ H3:"There's no need to be exact. Your best sense of it is enough.",
+ H4:"Think about your own experience, even if it differs from what friends, family or the media say.",
+ H5:"Think about your own household over the past year. It's completely normal for your answers to vary from one row to another.",
+ P1:"There are no right or wrong opinions here. Choose whatever comes closest to how it feels to you.",
+ P2:"Take a moment to imagine it. There's no right answer.",
+ V1:"Think about what you've personally experienced over the past 12 months. Drag each handle, or choose Don't know if you have no view.",
+ V2:"There are no right or wrong answers. Choose whichever matters most to you.",
+ F1:"There are no right or wrong opinions here. Choose the answer that best reflects what you think.",
+ F2:"People see fairness differently. It's completely normal for your answers to vary from one row to another.",
+ G1:"People build trust in different ways, and we're interested in your own perspective. It's normal for your answers to vary from row to row.",
+ M1:"Take a moment to imagine it. There's no right answer here.",
+ M2:"There are no right or wrong opinions. Choose whichever comes closest to your own view.",
+ A1:"There aren't any correct answers. Choose what matters most to you.",
+ A2:"Imagine you have 100 points to divide among these options based on how important each feels to you. Use the plus and minus buttons until the total reaches 100.",
+ A3:"There are no right or wrong opinions here. Choose the answer that best reflects what you think.",
+ K1:"Answer based on what you currently know. If you're unsure, that's perfectly okay.",
+ K2:"Answer based on what you currently know. If you're unsure, that's perfectly okay.",
+ K3:"Answer based on what you currently know. If you're unsure, that's perfectly okay.",
+ K4:"Think about your own experience over the past year.",
+ K5:"Think about what you personally experienced, even if others tell a different story.",
+ X1:"Take a moment to weigh it up. There's no right answer here.",
+ X2:"There are no right or wrong opinions. Choose whichever comes closest to your own view.",
+ X3:"Your best estimate is fine. Nobody can know for certain.",
+ X4:"Your best estimate is fine. Nobody can know for certain.",
+ Z1:"If you'd like, tell us a little more in your own words. You can also just continue.",
+ Z2:"There are no right or wrong opinions here. Choose the answer that best reflects what you think."
+};
+ITEMS.forEach(function(it){ if(HELP[it.id]) it.help=HELP[it.id]; });
+
+
+/* ---------- state ---------- */
+var A={}, pos=0, dir=1, ended=null, started=null, MOD=null, SAVEKEY="mtsi_v2_draft";
+var el={card:qs("#card"),back:qs("#back"),next:qs("#next"),skip:qs("#skip"),track:qs("#track"),
+        pSec:qs("#pSec"),pSub:qs("#pSub"),say:qs("#announce")};
+function qs(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+
+/* ---------- persistence: guarded, so it degrades to in-memory silently ---------- */
+function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({A:A,pos:pos,MOD:MOD,started:started}));}catch(e){}}
+function loadDraft(){try{var r=localStorage.getItem(SAVEKEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function clearDraft(){try{localStorage.removeItem(SAVEKEY);}catch(e){}}
+
+/* ---------- flow -------------------------------------------------
+   Rebuilt on every render, because conditional items depend on answers. ---- */
+function live(it){
+  if(it.mod && it.mod!==MOD) return false;
+  if(it.when && !it.when(A)) return false;
+  return true;
+}
+function flow(){
+  var out=[{type:"welcome"},{type:"consent"}], last=null;
+  ITEMS.forEach(function(it){
+    if(!live(it)) return;
+    if(it.sec!==last){
+      last=it.sec;
+      var s=SECS[it.sec];
+      if(s && s.trans) out.push({type:"trans",sec:it.sec});
+    }
+    out.push({type:"item",id:it.id});
+  });
+  out.push({type:"review"});
+  return out;
+}
+function item(id){for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id===id) return ITEMS[i];return null;}
+function secOf(sc){return sc.type==="item"?item(sc.id).sec:(sc.sec||null);}
+
+/* ---------- progress ---------- */
+function progress(F){
+  var sc=F[pos];
+  if(!sc||sc.type==="welcome"||sc.type==="consent"){
+    el.pSec.textContent="Mwananchi Tax Sentiment Index";
+    el.pSub.textContent= sc&&sc.type==="consent" ? "Consent" : "Ready to begin";
+    el.track.style.width="0";return;
+  }
+  if(sc.type==="review"){el.pSec.textContent="Review";el.pSub.textContent="Check before you submit";
+    el.track.style.width="100%";return;}
+  var key=secOf(sc), s=SECS[key];
+  var inSec=F.filter(function(x){return x.type==="item"&&item(x.id).sec===key;});
+  var here=inSec.findIndex(function(x){return x.id===sc.id;})+1;
+  var left=0;
+  for(var i=pos;i<F.length;i++) if(F[i].type==="item") left+=item(F[i].id).t||8; else left+=5;
+  var mins=Math.max(1,Math.round(left/60));
+  var done=F.slice(0,pos).filter(function(x){return x.type==="item";}).length;
+  var tot=F.filter(function(x){return x.type==="item";}).length;
+  /* People think in time and progress, not question numbers. */
+  var pc=tot?done/tot:0;
+  var phase = pc<.05 ? "Just getting started"
+            : pc<.28 ? "You're under way"
+            : pc<.46 ? "About a quarter of the way"
+            : pc<.62 ? "You're about halfway there"
+            : pc<.82 ? "Most of the way there"
+            : "Just a few more questions";
+  el.pSec.textContent=s?s.name:"";
+  el.pSub.textContent=phase+"  \u00b7  \u2248"+mins+" min left";
+  el.track.style.width=(tot?(done/tot)*100:0)+"%";
+}
+
+/* ---------- render dispatch ---------- */
+function render(){
+  var F=flow();
+  if(typeof SCENE==="function") setTimeout(function(){SCENE(pos);},30);
+  if(pos>=F.length) pos=F.length-1;
+  var sc=F[pos];
+  el.card.className="card "+(dir>0?"f":"b");
+  if(ended) return paintEnd();
+  progress(F);
+  if(sc.type==="welcome") return paintWelcome();
+  if(sc.type==="consent") return paintConsent();
+  if(sc.type==="trans")   return paintTrans(sc.sec,F);
+  if(sc.type==="review")  return paintReview(F);
+  paintItem(item(sc.id),F);
+  save();
+}
+
+function eyeb(k){return '<p class="eyebrow"><b>'+esc(k)+'</b><em></em></p>';}
+
+function paintWelcome(){
+  el.back.style.visibility="hidden";el.skip.style.display="none";
+  el.next.disabled=false;el.next.textContent="Let's begin";
+  var draft=loadDraft(), resume=draft&&draft.pos>2;
+  el.card.classList.add("trans");el.card.classList.add("welcome");
+  el.card.innerHTML=eyeb("Econsult Africa x The Kenyan Wall Street")+
+    '<h2 class="q big">Welcome</h2>'+
+    '<p class="lead">Every Kenyan has their own experience with taxes.</p>'+
+    '<p class="lead">Maybe you\'ve noticed deductions on your payslip. Maybe you\'ve paid VAT without thinking much about it. Maybe you\'ve tried accessing a public service. Or perhaps taxes rarely cross your mind at all.</p>'+
+    '<p class="lead">Whatever your experience, we\'d like to hear it.</p>'+
+    '<p class="lead">The Kenyan Wall Street, together with Econsult Africa, is conducting the Mwananchi Tax Sentiment Index, an independent national study exploring how Kenyans experience taxation and public services.</p>'+
+    '<p class="lead">It takes about 12 minutes to complete. There are no right or wrong answers. We\'re simply interested in your honest experiences and opinions.</p>'+
+    '<p class="lead">If a question doesn\'t apply to you, or you\'d rather not answer it, you can simply skip it.</p>'+
+    (resume?'<p class="notice">You have an unfinished response saved in this browser. Choose Resume to continue where you left off.</p>':'')+
+    (resume?'<div class="dl"><button class="btn ac" id="resume">Resume</button>'+
+       '<button class="btn gh" id="fresh">Start again</button></div>':'');
+  if(resume){
+    qs("#resume").onclick=function(){A=draft.A||{};pos=draft.pos;MOD=draft.MOD;started=draft.started;render();};
+    qs("#fresh").onclick=function(){clearDraft();A={};pos=0;MOD=null;render();};
+  }
+}
+
+var ENC={1:"Thanks for sharing your thoughts. You're making great progress.",
+         2:"You're halfway. Thanks for sticking with us.",
+         3:"Almost there. Your answers are already helping."};
+var ENC_SHOWN={};
+function paintTrans(key,F){
+  var t=SECS[key].trans;
+  el.card.classList.add("trans");
+  el.back.style.visibility="visible";el.skip.style.display="none";
+  el.next.disabled=false;el.next.textContent="Continue →";
+  var d=F.slice(0,pos).filter(function(x){return x.type==="item";}).length,
+      n=F.filter(function(x){return x.type==="item";}).length, pc=n?d/n:0,
+      band=pc>=.75?3:(pc>=.5?2:(pc>=.25?1:0)), extra="";
+  if(band&&!ENC_SHOWN[band]){ENC_SHOWN[band]=1;extra='<p class="enc">'+esc(ENC[band])+'</p>';}
+  el.card.innerHTML=eyeb(t.k)+'<h2 class="q big">'+esc(t.h)+'</h2>'+
+    t.p.map(function(p){return '<p class="lead">'+esc(p)+'</p>';}).join("")+extra;
+  announce(t.h);
+}
+
+/* ---------- consent ---------- */
+function paintConsent(){
+  el.back.style.visibility="visible";el.skip.style.display="none";
+  el.next.disabled=true;el.next.textContent="I agree, continue →";
+  el.card.innerHTML=eyeb("Consent")+
+    '<h2 class="q">Before we begin, here\'s what you should know.</h2>'+
+    '<p class="lead">Your responses are confidential. We\'ll combine your answers with thousands of others, and your name is removed before anyone analyses the results, so no individual can be identified in anything we publish.</p>'+
+    '<div class="consent" id="cbox" tabindex="0" role="region" aria-label="Consent information">'+
+      '<h3>Purpose</h3><p>The Kenyan Wall Street, in partnership with Econsult Africa, is conducting the Mwananchi Tax Sentiment Index, an independent national study of how Kenyans experience taxation and public services. Findings will be published to inform public debate and fiscal policy.</p>'+
+      '<h3>Who is running this study</h3><p>The Kenyan Wall Street, Kenya\'s premier digital-first business and finance news platform, has commissioned Econsult Africa, an independent economic research and policy think tank, to conduct this study and produce an independent, evidence-based analysis of the findings.</p>'+
+      '<h3>Taking part is voluntary</h3><p>You do not have to take part. You may stop at any point, and you may skip any question you would rather not answer. Nothing happens if you decline.</p>'+
+      '<h3>How long it takes</h3><p>About 12 minutes.</p>'+
+      '<h3>What we collect and how it is protected</h3><p>We ask for your name, and optionally your phone number and email address, so that we can manage your response and contact you about future rounds if you agree. Your contact details are stored separately from your answers and are removed before the data is analysed, shared or published. No published report or dataset will identify you.</p>'+
+      '<h3>Where your data is stored</h3>'+
+      '<div class="todo"><b>To be supplied before launch</b>Storage location, security arrangements and retention period.</div>'+
+      '<h3>Withdrawing</h3><p>You may withdraw your response after submitting by contacting us.</p>'+
+      '<div class="todo"><b>To be supplied before launch</b>Withdrawal deadline.</div>'+
+      '<h3>Risks and compensation</h3><p>There are no foreseeable risks in taking part. There is no payment for participation. Your contribution supports better public understanding of taxation in Kenya.</p>'+
+      '<h3>Questions or complaints</h3>'+
+      '<div class="todo"><b>To be supplied before launch</b>Contact name, email address and telephone number.</div>'+
+    '</div>'+
+    '<p class="scrollnote" id="snote">Scroll to the end of the statement to continue.</p>'+
+    '<div class="dl"><button class="btn gh" id="decline">I do not wish to take part</button></div>';
+  var box=qs("#cbox"), note=qs("#snote");
+  function check(){
+    if(box.scrollTop+box.clientHeight>=box.scrollHeight-12){
+      el.next.disabled=false;note.textContent="You may now continue.";note.classList.add("done");
+    }
+  }
+  box.addEventListener("scroll",check);check();
+  qs("#decline").onclick=function(){ended="consent";render();};
+}
+
+/* ---------- item ---------- */
+function paintItem(it,F){
+  el.back.style.visibility="visible";
+  el.skip.style.display=(it.req?"none":"inline-block");
+  el.next.textContent="Continue →";
+  var h=eyeb(SECS[it.sec].name)+'<h2 class="q" id="qlab">'+esc(it.q)+'</h2>';
+  if(it.help) h+='<p class="helper">'+esc(it.help)+'</p>';
+  h+=BUILD[it.kind](it);
+  h+='<p class="err" id="err"></p>';
+  el.card.innerHTML=h;
+  WIRE[it.kind](it);
+  gate(it);
+  announce(it.q);
+}
+
+/* ---- builders, one per input kind ---- */
+var BUILD={
+ single:function(it){
+   var seg=it.opts.length<=4 && it.opts.every(function(o){return o.length<=22;});
+   if(seg) return '<div class="seg" role="radiogroup" aria-labelledby="qlab">'+it.opts.map(function(o){
+     return '<button type="button" role="radio" data-v="'+esc(o)+'" aria-checked="'+(A[it.id]===o)+'">'+esc(o)+'</button>';
+   }).join("")+'</div>';
+   return '<div class="opts" role="radiogroup" aria-labelledby="qlab">'+it.opts.map(function(o){
+     return '<button type="button" class="opt" role="radio" data-v="'+esc(o)+'" aria-checked="'+(A[it.id]===o)+'">'+
+            '<i class="dot" aria-hidden="true"></i><span class="lb">'+esc(o)+'</span></button>';
+   }).join("")+'</div>';
+ },
+ multi:function(it){
+   var opts=gateOpts(it), cur=A[it.id]||[];
+   return '<div class="opts" role="group" aria-labelledby="qlab">'+opts.map(function(o){
+     return '<button type="button" class="opt" aria-pressed="'+(cur.indexOf(o)>=0)+'" data-v="'+esc(o)+'">'+
+            '<i class="dot sq" aria-hidden="true"></i><span class="lb">'+esc(o)+'</span></button>';
+   }).join("")+'</div>';
+ },
+ select:function(it){
+   return '<div class="field"><select class="free" aria-labelledby="qlab"><option value="">Please choose\u2026</option>'+
+     it.opts.map(function(o){return '<option'+(A[it.id]===o?" selected":"")+'>'+esc(o)+'</option>';}).join("")+
+     '</select></div>';
+ },
+ text:function(it){
+   return '<div class="field"><input class="free" type="'+(it.validate==="email"?"email":"text")+
+     '" value="'+esc(A[it.id]||"")+'" aria-labelledby="qlab" placeholder="Type your answer"></div>';
+ },
+ textarea:function(it){
+   return '<div class="field"><textarea class="free" aria-labelledby="qlab" placeholder="Type your answer">'+
+     esc(A[it.id]||"")+'</textarea></div>';
+ },
+ grid:function(it){
+   var g=A[it.id]||{}, tc="34% repeat("+it.cols.length+",1fr)";
+   return '<div class="grid" role="group" aria-labelledby="qlab" style="--tc:'+tc+'">'+
+     '<div class="ghead"><span></span>'+it.cols.map(function(c){return '<span>'+esc(c)+'</span>';}).join("")+'</div>'+
+     it.rows.map(function(r,ri){
+       return '<div class="grow'+(g[r]?" done":"")+'" role="radiogroup" aria-label="'+esc(r)+'" data-r="'+ri+'">'+
+         '<span class="rl">'+esc(r)+'</span>'+
+         it.cols.map(function(c){
+           return '<button type="button" class="gcell" role="radio" aria-checked="'+(g[r]===c)+
+                  '" aria-label="'+esc(r)+': '+esc(c)+'" data-r="'+esc(r)+'" data-c="'+esc(c)+'">'+
+                  '<i aria-hidden="true"></i><em>'+esc(c)+'</em></button>';
+         }).join("")+'</div>';
+     }).join("")+'</div>';
+ },
+ slider:function(it){
+   var g=A[it.id]||{};
+   return '<div class="grid" role="group" aria-labelledby="qlab">'+
+     '<div class="sends"><span>'+esc(it.lo)+'</span><span>'+esc(it.hi)+'</span></div>'+
+     it.rows.map(function(r,i){
+       var v=g[r], dk=(v==="Don't know"), num=(typeof v==="number");
+       return '<div class="srow" data-r="'+esc(r)+'">'+
+         '<span class="sl">'+esc(r)+'</span>'+
+         '<span class="strack'+(num?"":" untouched")+'">'+
+           '<input type="range" min="0" max="10" step="1" value="'+(num?v:5)+'" '+
+           'aria-label="'+esc(r)+', 0 very poor to 10 excellent" '+
+           'aria-valuetext="'+(num?v+" out of 10":"Not answered")+'"'+(dk?" disabled":"")+'>'+
+         '</span>'+
+         '<span class="sval"><b class="'+(num?"":"none")+'">'+(num?v:"\u2013")+'</b>'+
+           '<button type="button" class="dk" aria-pressed="'+dk+'" aria-label="Don\'t know for '+esc(r)+'">DK</button>'+
+         '</span></div>';
+     }).join("")+'</div>';
+ },
+ alloc:function(it){
+   var g=A[it.id]||{};
+   return '<div class="alloc" role="group" aria-labelledby="qlab">'+it.rows.map(function(r){
+     var v=g[r]||0;
+     return '<div class="arow"><span>'+esc(r)+'</span><span class="stepper">'+
+       '<button type="button" data-r="'+esc(r)+'" data-d="-5" aria-label="Decrease '+esc(r)+'">\u2212</button>'+
+       '<input type="number" min="0" max="100" value="'+v+'" data-r="'+esc(r)+'" aria-label="Points for '+esc(r)+'">'+
+       '<button type="button" data-r="'+esc(r)+'" data-d="5" aria-label="Increase '+esc(r)+'">+</button>'+
+       '</span></div>';
+   }).join("")+'</div><div class="atotal" id="atot"><span>Allocated</span><b>0</b></div>';
+ }
+};
+
+/* ---- wiring, one per input kind. None of these re-render the card,
+        which is what caused the scroll jump in version 1. ---- */
+var WIRE={
+ single:function(it){
+   el.card.querySelectorAll('[role=radio]').forEach(function(b){
+     b.onclick=function(){
+       A[it.id]=b.getAttribute("data-v");
+       el.card.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute("aria-checked","false");});
+       b.setAttribute("aria-checked","true");gate(it);save();
+     };
+   });
+ },
+ multi:function(it){
+   el.card.querySelectorAll('.opt').forEach(function(b){
+     b.onclick=function(){
+       var v=b.getAttribute("data-v"), cur=A[it.id]||[], i=cur.indexOf(v);
+       if(i>=0)cur.splice(i,1);else cur.push(v);
+       A[it.id]=cur;b.setAttribute("aria-pressed",i<0);gate(it);save();
+     };
+   });
+ },
+ select:function(it){var s=el.card.querySelector("select");s.onchange=function(){A[it.id]=s.value;gate(it);save();};},
+ text:function(it){var f=el.card.querySelector("input.free");f.oninput=function(){A[it.id]=f.value;gate(it);save();};},
+ textarea:function(it){var f=el.card.querySelector("textarea");f.oninput=function(){A[it.id]=f.value;gate(it);save();};},
+ grid:function(it){
+   el.card.querySelectorAll('.gcell').forEach(function(b){
+     b.onclick=function(){
+       var r=b.getAttribute("data-r"), c=b.getAttribute("data-c"), g=A[it.id]||{};
+       g[r]=c;A[it.id]=g;
+       var row=b.closest('.grow');
+       row.querySelectorAll('.gcell').forEach(function(x){x.setAttribute("aria-checked","false");});
+       b.setAttribute("aria-checked","true");row.classList.add("done");
+       gate(it);save();   /* no re-render: scroll position stays put */
+     };
+   });
+ },
+ slider:function(it){
+   el.card.querySelectorAll('.srow').forEach(function(row){
+     var r=row.getAttribute("data-r"), rng=row.querySelector("input"),
+         out=row.querySelector(".sval b"), dk=row.querySelector(".dk"),
+         wrap=row.querySelector(".strack");
+     rng.oninput=function(){
+       var v=parseInt(rng.value,10), g=A[it.id]||{};
+       g[r]=v;A[it.id]=g;wrap.classList.remove("untouched");
+       out.textContent=v;out.classList.remove("none");
+       rng.setAttribute("aria-valuetext",v+" out of 10");
+       dk.setAttribute("aria-pressed","false");gate(it);save();
+     };
+     dk.onclick=function(){
+       var g=A[it.id]||{}, on=dk.getAttribute("aria-pressed")==="true";
+       if(on){delete g[r];rng.disabled=false;out.textContent="\u2013";out.classList.add("none");
+         wrap.classList.add("untouched");dk.setAttribute("aria-pressed","false");}
+       else{g[r]="Don't know";rng.disabled=true;out.textContent="DK";out.classList.remove("none");
+         wrap.classList.add("untouched");dk.setAttribute("aria-pressed","true");}
+       A[it.id]=g;gate(it);save();
+     };
+   });
+ },
+ alloc:function(it){
+   var tot=qs("#atot");
+   function sum(){var g=A[it.id]||{},s=0;it.rows.forEach(function(r){s+=g[r]||0;});return s;}
+   function paintTotal(){
+     var s=sum();tot.querySelector("b").textContent=s;
+     tot.className="atotal"+(s>it.total?" over":(s===it.total?" exact":""));
+     tot.querySelector("span").textContent=s===it.total?"Allocated in full":("Allocated of "+it.total);
+     gate(it);
+   }
+   function set(r,v){
+     var g=A[it.id]||{};g[r]=Math.max(0,Math.min(100,v||0));A[it.id]=g;
+     var f=el.card.querySelector('input[data-r="'+CSS.escape(r)+'"]');if(f)f.value=g[r];
+     paintTotal();save();
+   }
+   el.card.querySelectorAll('.stepper button').forEach(function(b){
+     b.onclick=function(){var r=b.getAttribute("data-r"),g=A[it.id]||{};
+       set(r,(g[r]||0)+parseInt(b.getAttribute("data-d"),10));};
+   });
+   el.card.querySelectorAll('.stepper input').forEach(function(f){
+     f.oninput=function(){set(f.getAttribute("data-r"),parseInt(f.value,10)||0);};
+   });
+   paintTotal();
+ }
+};
+
+/* PAYE and the asset-linked options appear only where they apply. */
+function gateOpts(it){
+  if(it.id!=="T1") return it.opts;
+  var emp=A.D8, employed=(emp==="Formal employment"||emp==="Informal employment"||emp==="Self-employed");
+  return it.opts.filter(function(o){
+    if(o==="PAYE")           return employed;
+    if(o==="Business taxes") return A.S1==="Yes";
+    if(o==="Property rates") return A.S2==="Yes";
+    if(o==="Fuel Levy")      return A.S3==="Yes";
+    return true;
+  });
+}
+
+/* Validation runs when the respondent tries to continue, so an unanswered
+   question is met with a sentence rather than a dead button. Format problems
+   (a malformed email, an allocation that does not total 100) still hold the
+   button, because there the respondent has already tried and needs the detail. */
+var OKNOW=true;
+function gate(it){
+  var v=A[it.id], msg="", soft=false, hard=true;
+  if(it.validate==="email"&&v&&String(v).trim()!==""){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+      hard=false;msg="That email doesn't look quite right. You can also leave it blank.";}
+  }
+  if(it.kind==="alloc"){
+    var g=A[it.id]||{},sum=0;it.rows.forEach(function(r){sum+=g[r]||0;});
+    if(sum>0&&sum!==it.total){hard=false;
+      msg="The points need to add up to "+it.total+". You're at "+sum+" right now.";}
+  }
+  var filled=(v!==undefined&&v!==null&&String(v).trim()!=="");
+  if(it.kind==="multi") filled=Array.isArray(v)&&v.length>0;
+  if(it.kind==="grid"||it.kind==="slider") filled=v&&Object.keys(v).length>0;
+  OKNOW = hard && (!it.req || filled);
+  var e=qs("#err");
+  if(e){e.textContent=msg;e.className="err"+(msg?" on":"")+(soft?" soft":"");}
+  el.next.disabled=!hard;
+}
+function nudge(it){
+  var e=qs("#err");if(!e)return;
+  e.textContent=it.reqMsg||"Please choose the option that comes closest to your experience.";
+  e.className="err on soft";
+}
+
+/* ---------- review and end ---------- */
+function answered(it){
+  var v=A[it.id];
+  if(v===undefined||v===null||v==="") return false;
+  if(Array.isArray(v)) return v.length>0;
+  if(typeof v==="object") return Object.keys(v).length>0;
+  return true;
+}
+function show(it){
+  var v=A[it.id];
+  if(!answered(it)) return "";
+  if(Array.isArray(v)) return v.join("; ");
+  if(typeof v==="object") return (it.rows||[]).map(function(r){
+    return v[r]!==undefined?r+": "+v[r]:null;}).filter(Boolean).join("; ");
+  return String(v);
+}
+function asked(){return ITEMS.filter(live);}
+
+function paintReview(F){
+  el.back.style.visibility="visible";el.skip.style.display="none";
+  el.next.disabled=false;el.next.textContent="Finish Survey";
+  var list=asked(), done=list.filter(answered).length;
+  el.card.innerHTML=eyeb("Review")+'<h2 class="q big">Check your answers</h2>'+
+    '<p class="lead">Use Back to change anything before you submit.</p>'+
+    '<div class="stat"><div><b>'+done+'</b><span>Answered</span></div>'+
+      '<div><b>'+(list.length-done)+'</b><span>Skipped</span></div>'+
+      '<div><b>'+mmss()+'</b><span>Elapsed</span></div></div>'+
+    '<div class="answers">'+list.map(function(it){
+      var v=show(it);
+      return '<div class="ans"><div class="qt">'+esc(it.q.length>70?it.q.slice(0,69)+"\u2026":it.q)+'</div>'+
+             '<div class="av'+(v?"":" none")+'">'+esc(v||"Not answered")+'</div></div>';
+    }).join("")+'</div>';
+}
+
+function paintEnd(){
+  el.back.style.visibility="hidden";el.skip.style.display="none";el.next.style.display="none";
+  var h;
+  if(ended==="done"){
+    el.card.classList.add("trans");
+    h=eyeb("Econsult Africa x The Kenyan Wall Street")+'<h2 class="q big">Thank you.</h2>'+
+      '<p class="lead">You\'ve just contributed to one of Kenya\'s largest independent studies on tax sentiment.</p>'+
+      '<p class="lead">Every response helps build a clearer picture of how Kenyans experience taxation and public services, not just through statistics, but through real experiences.</p>'+
+      '<p class="lead">Thank you for taking the time to share yours.</p>'+
+      '<p class="lead" style="color:var(--blue);font-weight:500">Your voice matters.</p>';
+  }else{
+    h=eyeb(ended==="consent"?"Consent not given":"Not eligible")+
+      '<h2 class="q big">The survey has ended.</h2>'+
+      '<div class="terminal">'+(ended==="consent"
+        ? "You chose not to take part. Nothing has been recorded."
+        : "This study is for people aged 18 and over.")+'</div>'+
+      '<p class="lead">Thank you for your time.</p>';
+  }
+  if(ended==="done"){
+    h+='<div class="dl">'+
+      '<button class="btn gh" id="again">New response</button></div>'+
+      '<p class="helper" id="subStatus">Submitting your response securely\u2026</p>';
+  }
+  el.card.innerHTML=h;
+  if(ended==="done"){
+    submitResponse();
+    qs("#again").onclick=function(){clearDraft();A={};pos=0;MOD=null;ended=null;started=null;ENC_SHOWN={};
+      el.next.style.display="inline-block";render();};
+  }
+  clearDraft();
+}
+
+function mmss(){if(!started)return "0:00";var s=Math.floor((Date.now()-started)/1000);
+  return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+
+var SB_URL="https://iysutjnviccsgygpiqfe.supabase.co";
+var SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3V0am52aWNjc2d5Z3BpcWZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3MzM0NTcsImV4cCI6MjA4OTMwOTQ1N30.8pUeTBd2DFCElPIE-iI3CB3RZZHF_Ob1SGkhzqDC14k";
+var _submitted=false;
+function submitResponse(){
+  if(_submitted) return; _submitted=true;
+  var list=asked();
+  var meta={instrument:"Mwananchi Tax Sentiment Index",version:"2.0",
+    commissioned_by:"The Kenyan Wall Street",conducted_by:"Econsult Africa",
+    interview_id:iid(),submitted_at:new Date().toISOString(),elapsed:mmss(),
+    rotating_module:MOD};
+  var responses=list.map(function(it){
+    return {id:it.id,section:SECS[it.sec].name,question:it.q,
+            answer:answered(it)?A[it.id]:null,display:show(it)||"",
+            pii:!!it.pii,in_index:!!it.idx};});
+  fetch(SB_URL+"/rest/v1/pa_survey_submissions",{
+    method:"POST",
+    headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,Prefer:"return=minimal"},
+    body:JSON.stringify({survey_slug:"mwananchi-tax-sentiment-index",
+      interview_id:meta.interview_id,elapsed:meta.elapsed,rotating_module:MOD,
+      meta:meta,responses:responses})
+  }).then(function(r){
+    var n=qs("#subStatus"); if(!n) return;
+    n.textContent = r.ok ? "Your response has been recorded. Reference: "+meta.interview_id
+                         : "We could not record your response. Please check your connection and try again.";
+    if(!r.ok) _submitted=false;
+  }).catch(function(){
+    var n=qs("#subStatus"); if(n) n.textContent="We could not record your response. Please check your connection and try again.";
+    _submitted=false;
+  });
+}
+var _iid=null;
+function iid(){if(!_iid)_iid="MTSI-"+Date.now().toString(36).toUpperCase()+"-"+
+  Math.random().toString(36).slice(2,6).toUpperCase();return _iid;}
+
+function announce(t){el.say.textContent=t;}
+
+/* ---------- navigation ---------- */
+function step(d){
+  dir=d;var F=flow(),sc=F[pos];
+  if(d>0){
+    if(sc.type==="item"){
+      var it=item(sc.id);
+      if(!OKNOW){nudge(it);return;}
+      if(it.end&&it.end[A[it.id]]){ended=it.end[A[it.id]];return render();}
+    }
+    if(sc.type==="review"){ended="done";return render();}
+    if(sc.type==="welcome"){
+      started=started||Date.now();
+      if(!MOD) MOD=["A","B","C"][Math.floor(Math.random()*3)];  /* random module assignment */
+    }
+    pos=Math.min(pos+1,flow().length-1);
+  }else{
+    if(pos===0) return;
+    pos=Math.max(0,pos-1);
+  }
+  render();
+}
+el.next.onclick=function(){step(1);};
+el.back.onclick=function(){step(-1);};
+el.skip.onclick=function(){var F=flow(),sc=F[pos];
+  if(sc.type==="item")delete A[item(sc.id).id];step(1);};
+
+document.addEventListener("keydown",function(e){
+  var t=e.target;
+  if(t.matches&&t.matches("input,textarea,select")){
+    if(e.key==="Enter"&&!t.matches("textarea")&&!el.next.disabled){e.preventDefault();step(1);}
+    return;
+  }
+  if(e.key==="Enter"&&!el.next.disabled&&el.next.style.display!=="none"){step(1);}
+  if(e.key==="ArrowLeft"&&e.altKey) step(-1);
+});
+
+/* ---------- ambient research icons -------------------------------
+   A small set of line icons drifts behind the card. The set changes
+   from screen to screen so the field never reads as busy, and opacity
+   sits low enough that it registers as texture rather than movement. */
+var SCENE=(function(){
+  var GLYPHS=[
+    "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",                                  /* magnifier */
+    "M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.6.4-.9 1-.9 1.7H9.4c0-.7-.3-1.3-.9-1.7A6 6 0 0 1 12 3z", /* light bulb */
+    "M7 14a3 3 0 0 1 .5-6 4.5 4.5 0 0 1 8.6 1.3A2.8 2.8 0 0 1 16 14zM6.2 17.6a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8zM3.6 20.6a1 1 0 1 0 0-2 1 1 0 0 0 0 2z", /* thought bubble */
+    "M4 20h16M7 20v-7M12 20V6M17 20v-10",                                                      /* bar chart */
+    "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 12V3M12 12l6.4 6.4",                             /* pie */
+    "M9 4h6v3H9zM7 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1M9 12l1.6 1.6L14 10M9 17h6", /* clipboard */
+    "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.2 2.4c-.5.2-.8.6-.8 1.1v.6M12 16.8v.1", /* question */
+    "M12 4v16M7 20h10M12 6l-6 2 3 6a3.2 3.2 0 0 0 6 0l3-6-6-2z",                               /* balance */
+    "M6 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7.6 6.6h8.8M7.2 8.2l4 8M16.8 8.2l-4 8", /* network */
+    "M4 6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 4v18",                                       /* book */
+    "M4 17l5-5 3 3 4-6 4 4",                                                                   /* trend */
+    "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 13.4a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8z" /* target */
+  ];
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return function(){};
+  var c=qs("#field"),x=c.getContext("2d"),W,H,D,t=0,live=[],seed=0;
+  var paths=GLYPHS.map(function(d){return new Path2D(d);});
+  function size(){D=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*D;H=c.height=innerHeight*D;
+    c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";}
+  /* place glyphs clear of the card, the header and the footer bar */
+  function place(n){
+    var r=qs("#card").getBoundingClientRect(),out=[],tries=0;
+    while(out.length<n&&tries<500){
+      tries++;
+      var s=88+Math.random()*66, gx=Math.random()*innerWidth, gy=Math.random()*innerHeight;
+      if(gx>r.left-s*.75&&gx<r.right+s*.75&&gy>r.top-s*.75&&gy<r.bottom+s*.75) continue;
+      if(gy<86||gy>innerHeight-92||gx<s*.4||gx>innerWidth-s*.4) continue;
+      out.push({x:gx,y:gy,s:s});
+    }
+    return out;
+  }
+  function scene(n){
+    seed=n;
+    live.forEach(function(g){g.ta=0;});                 /* fade the old set out */
+    place(2+Math.floor(Math.random()*2)).forEach(function(p,i){
+      live.push({p:paths[(n*3+i*5)%paths.length],x:p.x,y:p.y,s:p.s,
+        a:0,ta:.055+Math.random()*.022,rot:(Math.random()-.5)*.34,
+        ph:Math.random()*6.28,dr:(Math.random()-.5)*.5});
+    });
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);t+=.006;
+    for(var i=live.length-1;i>=0;i--){
+      var g=live[i];
+      g.a+=(g.ta-g.a)*.035;
+      if(g.ta===0&&g.a<.004){live.splice(i,1);continue;}
+      var k=g.s/24, dy=Math.sin(t*.5+g.ph)*6, rot=g.rot+Math.sin(t*.32+g.ph)*.05;
+      x.save();
+      x.translate((g.x)*D,(g.y+dy)*D);x.rotate(rot);x.scale(k*D,k*D);x.translate(-12,-12);
+      x.strokeStyle="rgba(0,74,173,"+g.a.toFixed(4)+")";
+      x.lineWidth=1.6/k;x.lineCap="round";x.lineJoin="round";
+      x.stroke(g.p);
+      x.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+  size();draw();addEventListener("resize",function(){size();});
+  return scene;
+})();
+
+render();
+</script>
+</body>
+</html>

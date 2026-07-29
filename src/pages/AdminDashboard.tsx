@@ -15,6 +15,7 @@ import AdminTradingTab from "@/components/admin/AdminTradingTab";
 import RevenueFinanceTab from "@/components/admin/RevenueFinanceTab";
 import AdminAICouncilTab from "@/components/admin/AdminAICouncilTab";
 import PlatformModeTab from "@/components/admin/PlatformModeTab";
+import SurveyResponsesTab from "@/components/admin/SurveyResponsesTab";
 import { useAuth } from "@/contexts/AuthContext";
 import CurrencyAmount from "@/components/CurrencyAmount";
 import { formatCurrency } from "@/lib/currency";
@@ -126,7 +127,7 @@ const AdminDashboard = () => {
   const [validating, setValidating] = useState(true);
   const [keyInput, setKeyInput] = useState("");
   const [loginLoading, setLoginLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState<"entries" | "polls" | "payouts" | "audit" | "downloads" | "users" | "all-transactions" | "manage-polls" | "inquiries" | "archive" | "sales-funnel" | "trading" | "revenue" | "ai-council" | "platform-mode">("polls");
+  const [activeTab, setActiveTab] = useState<"entries" | "polls" | "payouts" | "audit" | "downloads" | "users" | "all-transactions" | "manage-polls" | "inquiries" | "archive" | "sales-funnel" | "trading" | "revenue" | "ai-council" | "platform-mode" | "surveys">("polls");
   const [archiving, setArchiving] = useState<string | null>(null);
   const [selectedPollId, setSelectedPollId] = useState<string | null>(null);
   const [selectedWinnerOptionId, setSelectedWinnerOptionId] = useState<string>("");
@@ -682,6 +683,7 @@ const AdminDashboard = () => {
               { key: "audit", label: "Audit Log" },
               { key: "revenue", label: "💰 Revenue & Finance" },
               { key: "platform-mode", label: "⚙️ Platform Mode" },
+              { key: "surveys", label: "📋 Survey Responses" },
               { key: "archive", label: "🗄️ Archive Data" },
             ] as const).map((tab) => (
               <button
@@ -1366,6 +1368,8 @@ const AdminDashboard = () => {
 
           {/* Tab: Platform Mode */}
           {activeTab === "platform-mode" && <PlatformModeTab />}
+
+          {activeTab === "surveys" && <SurveyResponsesTab />}
 
 
           {/* Tab: Archive Data */}

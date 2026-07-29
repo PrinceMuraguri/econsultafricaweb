@@ -2147,6 +2147,45 @@ export type Database = {
           },
         ]
       }
+      pa_survey_submissions: {
+        Row: {
+          created_at: string
+          elapsed: string | null
+          id: string
+          interview_id: string
+          meta: Json
+          responses: Json
+          rotating_module: string | null
+          submitted_at: string
+          survey_slug: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          elapsed?: string | null
+          id?: string
+          interview_id: string
+          meta?: Json
+          responses?: Json
+          rotating_module?: string | null
+          submitted_at?: string
+          survey_slug: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          elapsed?: string | null
+          id?: string
+          interview_id?: string
+          meta?: Json
+          responses?: Json
+          rotating_module?: string | null
+          submitted_at?: string
+          survey_slug?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       pa_user_roles: {
         Row: {
           created_at: string

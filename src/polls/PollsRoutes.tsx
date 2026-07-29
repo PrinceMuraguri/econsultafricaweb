@@ -13,6 +13,7 @@ import Insights from "@/polls/pages/Insights";
 import InsightDetail from "@/polls/pages/InsightDetail";
 import Indexes from "@/polls/pages/Indexes";
 import IndexDetail from "@/polls/pages/IndexDetail";
+import MwananchiTaxSentimentSurvey from "@/polls/pages/MwananchiTaxSentimentSurvey";
 import Rankings from "@/polls/pages/Rankings";
 import RankingDetail from "@/polls/pages/RankingDetail";
 import Reports from "@/polls/pages/Reports";
@@ -44,6 +45,10 @@ export default function PollsRoutes() {
         <Route path="insights" element={<Insights />} />
         <Route path="insights/:slug" element={<InsightDetail />} />
         <Route path="indexes" element={<Indexes />} />
+        <Route
+          path="indexes/mwananchi-tax-sentiment-index"
+          element={<MwananchiTaxSentimentSurvey />}
+        />
         <Route path="indexes/:slug" element={<IndexDetail />} />
         <Route path="rankings" element={<Rankings />} />
         <Route path="rankings/:slug" element={<RankingDetail />} />

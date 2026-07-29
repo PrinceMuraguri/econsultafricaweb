@@ -1081,10 +1081,25 @@ el.skip.onclick=function(){var F=flow(),sc=F[pos];
 document.addEventListener("keydown",function(e){
   var t=e.target;
   if(t.matches&&t.matches("input,textarea,select")){
-    if(e.key==="Enter"&&!t.matches("textarea")&&!el.next.disabled){e.preventDefault();step(1);}
+    if(e.key==="Enter"&&!t.matches("textarea")){
+      var F=flow();
+      if(pos<F.length && F[pos].type==="consent" && el.next.disabled){
+        e.preventDefault();
+        showToast("Please scroll through the consent information so you can review it before continuing.");
+        return;
+      }
+      if(!el.next.disabled){e.preventDefault();step(1);}
+    }
     return;
   }
-  if(e.key==="Enter"&&!el.next.disabled&&el.next.style.display!=="none"){step(1);}
+  if(e.key==="Enter"&&el.next.style.display!=="none"){
+    var F=flow();
+    if(pos<F.length && F[pos].type==="consent" && el.next.disabled){
+      showToast("Please scroll through the consent information so you can review it before continuing.");
+      return;
+    }
+    if(!el.next.disabled){step(1);}
+  }
   if(e.key==="ArrowLeft"&&e.altKey) step(-1);
 });
 

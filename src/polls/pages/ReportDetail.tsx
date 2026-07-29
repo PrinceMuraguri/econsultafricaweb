@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { SiteShell } from "@/polls/components/site-shell";
@@ -64,7 +65,7 @@ export default function ReportDetail() {
                     color: r.category.color ?? "#888",
                   }}
                 >
-                  {r.category.icon} {r.category.name}
+                  <ThemeIcon name={r.category.icon} /> {r.category.name}
                 </span>
               )}
               {r.country_code && (

@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { SiteShell } from "@/polls/components/site-shell";
@@ -52,7 +53,7 @@ function IndexCard({ idx }: { idx: any }) {
               className="rounded-full px-2 py-0.5 font-medium"
               style={{ background: `${idx.category.color ?? "#888"}20`, color: idx.category.color ?? "#888" }}
             >
-              {idx.category.icon} {idx.category.name}
+              <ThemeIcon name={idx.category.icon} /> {idx.category.name}
             </span>
           )}
           {idx.country_code && (

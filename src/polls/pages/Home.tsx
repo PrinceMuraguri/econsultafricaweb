@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { motion } from "framer-motion";
 import { ArrowRight, Search, Coins, LineChart as LineChartIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -277,7 +278,7 @@ export default function Index() {
                 to={`${pPath("/insights")}?category=${t.slug}`}
                 className="group rounded-2xl border border-foreground/10 bg-white p-4 transition-colors hover:border-arena-coral/60"
               >
-                <p className="text-2xl">{t.icon}</p>
+                <ThemeIcon name={t.icon} className="h-6 w-6 text-arena-coral" />
                 <p className="mt-2 font-display text-sm font-semibold group-hover:text-arena-coral">
                   {t.name}
                 </p>
@@ -411,7 +412,7 @@ export default function Index() {
             >
               <div className="flex items-center justify-between text-[10px] uppercase tracking-widest">
                 <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-muted-foreground">
-                  {a.category?.icon ?? ""} {a.category?.name ?? "Insight"}
+                  <ThemeIcon name=<ThemeIcon name={a.category?.icon} /> /> {a.category?.name ?? "Insight"}
                 </span>
                 <span className="text-muted-foreground">{a.country_code}</span>
               </div>
@@ -467,7 +468,7 @@ export default function Index() {
                 to={`${pPath("/insights")}?country=${c.code}`}
                 className="rounded-2xl border border-foreground/10 bg-white/70 p-4 text-left transition-colors hover:border-arena-coral/60"
               >
-                <p className="text-2xl">{c.flag_emoji}</p>
+                <p className="flag-emoji text-2xl">{c.flag_emoji}</p>
                 <p className="mt-2 font-display text-sm font-semibold">{c.name}</p>
                 <p className="mt-0.5 text-[10px] uppercase tracking-widest text-muted-foreground">
                   Live
@@ -478,7 +479,7 @@ export default function Index() {
                 key={c.code}
                 className="rounded-2xl border border-dashed border-foreground/10 bg-foreground/[0.02] p-4 text-left text-muted-foreground"
               >
-                <p className="text-2xl">{c.flag_emoji}</p>
+                <p className="flag-emoji text-2xl">{c.flag_emoji}</p>
                 <p className="mt-2 font-display text-sm font-semibold">{c.name}</p>
                 <p className="mt-0.5 text-[10px] uppercase tracking-widest text-muted-foreground">
                   Coming soon
@@ -628,7 +629,7 @@ function IndexMiniCard({ ix }: { ix: any }) {
       className="group block w-[260px] shrink-0 snap-start rounded-2xl border border-foreground/10 bg-white p-4 transition-colors hover:border-arena-coral/60"
     >
       <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-        {ix.category?.icon ?? ""} {ix.category?.name ?? "Index"}
+        <ThemeIcon name=<ThemeIcon name={ix.category?.icon} /> /> {ix.category?.name ?? "Index"}
       </p>
       <p className="mt-1 font-display text-sm font-semibold leading-snug">{ix.name}</p>
       <div className="mt-2 flex items-baseline gap-2">
@@ -672,7 +673,7 @@ function IndexStripCard({ ix }: { ix: any }) {
     >
       <div>
         <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-          {ix.category?.icon ?? ""} Live index
+          <ThemeIcon name=<ThemeIcon name={ix.category?.icon} /> /> Live index
         </p>
         <p className="mt-1 font-display text-sm font-semibold group-hover:text-arena-coral">
           {ix.name}
@@ -700,7 +701,7 @@ function RankingMiniCard({ r }: { r: any }) {
       className="group block rounded-2xl border border-foreground/10 bg-white/70 p-5 transition-colors hover:border-arena-coral/60"
     >
       <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-        {r.category?.icon ?? ""} {r.category?.name ?? "Ranking"}
+        <ThemeIcon name=<ThemeIcon name={r.category?.icon} /> /> {r.category?.name ?? "Ranking"}
       </p>
       <h3 className="mt-1 font-display text-base font-semibold leading-snug group-hover:text-arena-coral">
         {r.title}

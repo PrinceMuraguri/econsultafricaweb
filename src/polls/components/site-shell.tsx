@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 import { Menu, Search } from "lucide-react";
@@ -78,7 +79,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                               to={`${pPath("/insights")}?category=${t.slug}`}
                               className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-muted"
                             >
-                              <span>{t.icon}</span>
+                              <span><ThemeIcon name={t.icon} /></span>
                               <span>{t.name}</span>
                             </Link>
                           </li>

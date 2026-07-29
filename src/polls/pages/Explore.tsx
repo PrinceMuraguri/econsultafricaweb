@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -123,7 +124,7 @@ export default function ExplorePage() {
               key={t.id}
               active={category === t.slug}
               onClick={() => update({ category: t.slug })}
-              label={`${t.icon ?? ""} ${t.name}`}
+              label={`${t.name}`}
             />
           ))}
         </div>
@@ -171,7 +172,7 @@ function GroupedByTheme({
           <div key={t.id}>
             <div className="flex items-baseline justify-between">
               <h2 className="font-display text-xl font-semibold">
-                {t.icon ? <span className="mr-2">{t.icon}</span> : null}
+                {t.icon ? <span className="mr-2"><ThemeIcon name={t.icon} /></span> : null}
                 {t.name}
               </h2>
               <span className="text-xs uppercase tracking-widest text-muted-foreground">
@@ -200,10 +201,10 @@ function PollCard({ poll, countries }: { poll: any; countries: any[] }) {
     >
       <div className="flex items-center justify-between text-[10px] uppercase tracking-widest">
         <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-muted-foreground">
-          {poll.category?.icon ?? ""} {poll.category?.name ?? "Theme"}
+          <ThemeIcon name=<ThemeIcon name={poll.category?.icon} /> /> {poll.category?.name ?? "Theme"}
         </span>
         <span className="text-muted-foreground">
-          {country?.flag_emoji} {country?.name ?? poll.country_code}
+          <span className="flag-emoji">{country?.flag_emoji}</span> {country?.name ?? poll.country_code}
         </span>
       </div>
       <h3 className="mt-3 font-display text-base font-semibold leading-snug group-hover:text-arena-coral">

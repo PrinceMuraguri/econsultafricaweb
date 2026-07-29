@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { SiteShell } from "@/polls/components/site-shell";
@@ -55,7 +56,7 @@ export default function PollDetailPage() {
         <div className="mt-6 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-widest">
           {(poll as any).category?.name ? (
             <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-muted-foreground">
-              {(poll as any).category?.icon ?? ""} {(poll as any).category.name}
+              <ThemeIcon name=<ThemeIcon name={(poll as any).category?.icon} /> /> {(poll as any).category.name}
             </span>
           ) : null}
           <span className="text-muted-foreground">{(poll as any).country_code}</span>

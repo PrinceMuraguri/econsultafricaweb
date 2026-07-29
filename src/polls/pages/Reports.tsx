@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useMemo } from "react";
@@ -94,7 +95,7 @@ export default function ReportsPage() {
                   : "border-border text-muted-foreground hover:text-foreground"
               }`}
             >
-              {t.icon} {t.name}
+              <ThemeIcon name={t.icon} /> {t.name}
             </button>
           ))}
         </div>
@@ -126,7 +127,7 @@ export default function ReportsPage() {
                           color: r.category.color ?? "#888",
                         }}
                       >
-                        {r.category.icon} {r.category.name}
+                        <ThemeIcon name={r.category.icon} /> {r.category.name}
                       </span>
                     )}
                     <span className="font-semibold">{priceLabel(r)}</span>

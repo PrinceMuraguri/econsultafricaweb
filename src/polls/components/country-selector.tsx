@@ -31,7 +31,7 @@ export function CountrySelector() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger className="flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:border-primary">
-        <span>{current?.flag_emoji ?? "🌍"}</span>
+        <span className="flag-emoji">{current?.flag_emoji ?? "🌍"}</span>
         <span>{current?.name ?? "Kenya"}</span>
         <span className="text-muted-foreground">▾</span>
       </PopoverTrigger>
@@ -55,7 +55,7 @@ export function CountrySelector() {
               title={!isLive ? "Coming soon" : undefined}
             >
               <span className="flex items-center gap-2">
-                <span>{c.flag_emoji}</span>
+                <span className="flag-emoji">{c.flag_emoji}</span>
                 <span>{c.name}</span>
               </span>
               {!isLive && <span className="text-[10px] uppercase">Soon</span>}

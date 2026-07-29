@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { SiteShell } from "@/polls/components/site-shell";
@@ -38,7 +39,7 @@ export default function RankingsPage() {
                       className="rounded-full px-2 py-0.5 font-medium"
                       style={{ background: `${r.category.color ?? "#888"}20`, color: r.category.color ?? "#888" }}
                     >
-                      {r.category.icon} {r.category.name}
+                      <ThemeIcon name={r.category.icon} /> {r.category.name}
                     </span>
                   )}
                   {r.is_sample && (

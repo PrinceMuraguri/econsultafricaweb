@@ -232,7 +232,7 @@ input.free:focus,textarea.free:focus,select.free:focus{outline:none;border-color
   transition:background .15s,opacity .15s;border:none}
 .btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:#003C8C}
-.btn.pri:disabled{background:var(--rule);color:var(--grey);cursor:not-allowed}
+.btn.pri:disabled,.btn.pri.locked{background:var(--rule);color:var(--grey);cursor:not-allowed;pointer-events:auto}
 .btn.gh{color:var(--grey);border:1px solid var(--rule);background:#fff}
 .btn.gh:hover{color:var(--navy);border-color:var(--midbl)}
 .btn.qt{color:var(--grey);font-size:12px;padding:11px 8px;background:none}
@@ -271,6 +271,15 @@ input.free:focus,textarea.free:focus,select.free:focus{outline:none;border-color
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
   #field{display:none}
 }
+
+/* ---- toast notification for consent scroll nudge ---- */
+#toast{position:fixed;left:50%;bottom:calc(var(--bar) + 16px);transform:translateX(-50%) translateY(12px);
+  z-index:60;max-width:min(480px,calc(100% - 32px));padding:13px 18px;border-radius:6px;
+  background:var(--navy);color:#fff;font-size:13px;line-height:1.5;box-shadow:0 12px 30px rgba(27,42,65,.22);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#toast b{display:block;font-size:12px;font-weight:600;color:var(--orange);margin-bottom:3px}
+@media (max-width:760px){#toast{bottom:calc(var(--bar) + 12px);font-size:12.5px;padding:12px 16px}}
 </style>
 </head>
 <body>
@@ -299,6 +308,8 @@ input.free:focus,textarea.free:focus,select.free:focus{outline:none;border-color
   <button class="btn qt" id="skip">Skip this one</button>
   <button class="btn pri" id="next">Continue</button>
 </footer>
+
+<div id="toast" role="status" aria-live="polite"><b>Almost there</b><span> </span></div>
 
 <script>
 "use strict";
@@ -615,6 +626,7 @@ function render(){
   if(pos>=F.length) pos=F.length-1;
   var sc=F[pos];
   el.card.className="card "+(dir>0?"f":"b");
+  el.next.classList.remove("locked");el.next.setAttribute("aria-disabled","false");
   if(ended) return paintEnd();
   progress(F);
   if(sc.type==="welcome") return paintWelcome();
@@ -670,7 +682,8 @@ function paintTrans(key,F){
 /* ---------- consent ---------- */
 function paintConsent(){
   el.back.style.visibility="visible";el.skip.style.display="none";
-  el.next.disabled=true;el.next.textContent="I agree, continue →";
+  el.next.classList.add("locked");el.next.setAttribute("aria-disabled","true");
+  el.next.textContent="I agree, continue →";
   el.card.innerHTML=eyeb("Consent")+
     '<h2 class="q">Before we begin, here\'s what you should know.</h2>'+
     '<p class="lead">Your responses are confidential. We\'ll combine your answers with thousands of others, and your name is removed before anyone analyses the results, so no individual can be identified in anything we publish.</p>'+
@@ -693,7 +706,8 @@ function paintConsent(){
   var box=qs("#cbox"), note=qs("#snote");
   function check(){
     if(box.scrollTop+box.clientHeight>=box.scrollHeight-12){
-      el.next.disabled=false;note.textContent="You may now continue.";note.classList.add("done");
+      el.next.classList.remove("locked");el.next.setAttribute("aria-disabled","false");
+      note.textContent="You may now continue.";note.classList.add("done");
     }
   }
   box.addEventListener("scroll",check);check();
@@ -1044,7 +1058,25 @@ function step(d){
   }
   render();
 }
-el.next.onclick=function(){step(1);};
+
+/* ---------- toast notification for consent scroll nudge ---------- */
+var _toastT=null;
+function showToast(msg){
+  var t=qs("#toast");if(!t)return;
+  t.querySelector("span").textContent=msg;
+  t.classList.add("on");
+  if(_toastT) clearTimeout(_toastT);
+  _toastT=setTimeout(function(){t.classList.remove("on");},3500);
+}
+
+el.next.onclick=function(){
+  var F=flow();
+  if(pos<F.length && F[pos].type==="consent" && el.next.classList.contains("locked")){
+    showToast("Please scroll through the consent information so you can review it before continuing.");
+    return;
+  }
+  step(1);
+};
 el.back.onclick=function(){step(-1);};
 el.skip.onclick=function(){var F=flow(),sc=F[pos];
   if(sc.type==="item")delete A[item(sc.id).id];step(1);};
@@ -1052,10 +1084,25 @@ el.skip.onclick=function(){var F=flow(),sc=F[pos];
 document.addEventListener("keydown",function(e){
   var t=e.target;
   if(t.matches&&t.matches("input,textarea,select")){
-    if(e.key==="Enter"&&!t.matches("textarea")&&!el.next.disabled){e.preventDefault();step(1);}
+    if(e.key==="Enter"&&!t.matches("textarea")){
+      var F=flow();
+      if(pos<F.length && F[pos].type==="consent" && el.next.classList.contains("locked")){
+        e.preventDefault();
+        showToast("Please scroll through the consent information so you can review it before continuing.");
+        return;
+      }
+      if(!el.next.disabled){e.preventDefault();step(1);}
+    }
     return;
   }
-  if(e.key==="Enter"&&!el.next.disabled&&el.next.style.display!=="none"){step(1);}
+  if(e.key==="Enter"&&el.next.style.display!=="none"){
+    var F=flow();
+    if(pos<F.length && F[pos].type==="consent" && el.next.classList.contains("locked")){
+      showToast("Please scroll through the consent information so you can review it before continuing.");
+      return;
+    }
+    if(!el.next.disabled){step(1);}
+  }
   if(e.key==="ArrowLeft"&&e.altKey) step(-1);
 });
 

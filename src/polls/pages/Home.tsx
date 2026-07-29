@@ -278,7 +278,7 @@ export default function Index() {
                 to={`${pPath("/insights")}?category=${t.slug}`}
                 className="group rounded-2xl border border-foreground/10 bg-white p-4 transition-colors hover:border-arena-coral/60"
               >
-                <p className="text-2xl"><ThemeIcon name={t.icon} /></p>
+                <ThemeIcon name={t.icon} className="h-6 w-6 text-arena-coral" />
                 <p className="mt-2 font-display text-sm font-semibold group-hover:text-arena-coral">
                   {t.name}
                 </p>

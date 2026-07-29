@@ -232,7 +232,7 @@ input.free:focus,textarea.free:focus,select.free:focus{outline:none;border-color
   transition:background .15s,opacity .15s;border:none}
 .btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:#003C8C}
-.btn.pri:disabled{background:var(--rule);color:var(--grey);cursor:not-allowed}
+.btn.pri:disabled,.btn.pri.locked{background:var(--rule);color:var(--grey);cursor:not-allowed;pointer-events:auto}
 .btn.gh{color:var(--grey);border:1px solid var(--rule);background:#fff}
 .btn.gh:hover{color:var(--navy);border-color:var(--midbl)}
 .btn.qt{color:var(--grey);font-size:12px;padding:11px 8px;background:none}

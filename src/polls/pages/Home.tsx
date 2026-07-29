@@ -217,6 +217,31 @@ export default function Index() {
         </div>
       </section>
 
+      {/* FEATURED SURVEY */}
+      <section className="mx-auto max-w-7xl px-4 pt-10">
+        <div className="flex flex-col gap-4 rounded-2xl border border-primary/30 bg-primary/5 p-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Live index survey
+            </p>
+            <h3 className="mt-1 font-display text-xl font-bold">
+              Mwananchi Tax Sentiment Index Survey
+            </h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Tell us how you experience taxation and public services in Kenya. Takes 8–12 minutes.
+            </p>
+          </div>
+          <Link
+            to={pPath("/indexes/mwananchi-tax-sentiment-index")}
+            className="inline-flex shrink-0 items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          >
+            Start the survey
+          </Link>
+        </div>
+      </section>
+
+
+
       {/* WHAT PEOPLE ARE SAYING NOW */}
       <section className="mx-auto max-w-7xl px-4 py-14">
         <SectionHeader

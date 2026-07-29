@@ -844,12 +844,97 @@ export type Database = {
           },
         ]
       }
+      pa_articles: {
+        Row: {
+          article_type: string
+          author: string | null
+          body: Json
+          byline: string
+          category_id: string | null
+          country_code: string | null
+          created_at: string
+          dek: string | null
+          hero_image_url: string | null
+          id: string
+          is_featured: boolean
+          is_sample: boolean
+          linked_index_slug: string | null
+          linked_poll_slug: string | null
+          linked_report_slug: string | null
+          published_at: string
+          read_minutes: number | null
+          slug: string
+          sponsor_name: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          article_type?: string
+          author?: string | null
+          body?: Json
+          byline?: string
+          category_id?: string | null
+          country_code?: string | null
+          created_at?: string
+          dek?: string | null
+          hero_image_url?: string | null
+          id?: string
+          is_featured?: boolean
+          is_sample?: boolean
+          linked_index_slug?: string | null
+          linked_poll_slug?: string | null
+          linked_report_slug?: string | null
+          published_at?: string
+          read_minutes?: number | null
+          slug: string
+          sponsor_name?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          article_type?: string
+          author?: string | null
+          body?: Json
+          byline?: string
+          category_id?: string | null
+          country_code?: string | null
+          created_at?: string
+          dek?: string | null
+          hero_image_url?: string | null
+          id?: string
+          is_featured?: boolean
+          is_sample?: boolean
+          linked_index_slug?: string | null
+          linked_poll_slug?: string | null
+          linked_report_slug?: string | null
+          published_at?: string
+          read_minutes?: number | null
+          slug?: string
+          sponsor_name?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_articles_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "pa_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pa_categories: {
         Row: {
           color: string | null
           created_at: string
           description: string | null
+          icon: string | null
           id: string
+          kind: string
           name: string
           slug: string
           sort_order: number
@@ -859,7 +944,9 @@ export type Database = {
           color?: string | null
           created_at?: string
           description?: string | null
+          icon?: string | null
           id?: string
+          kind?: string
           name: string
           slug: string
           sort_order?: number
@@ -869,11 +956,76 @@ export type Database = {
           color?: string | null
           created_at?: string
           description?: string | null
+          icon?: string | null
           id?: string
+          kind?: string
           name?: string
           slug?: string
           sort_order?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      pa_countries: {
+        Row: {
+          code: string
+          created_at: string
+          flag_emoji: string | null
+          id: string
+          is_live: boolean
+          name: string
+          sort_order: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          flag_emoji?: string | null
+          id?: string
+          is_live?: boolean
+          name: string
+          sort_order?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          flag_emoji?: string | null
+          id?: string
+          is_live?: boolean
+          name?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      pa_daily_questions: {
+        Row: {
+          active_date: string
+          country_code: string | null
+          created_at: string
+          id: string
+          is_sample: boolean
+          options: Json
+          question: string
+          results: Json
+        }
+        Insert: {
+          active_date?: string
+          country_code?: string | null
+          created_at?: string
+          id?: string
+          is_sample?: boolean
+          options?: Json
+          question: string
+          results?: Json
+        }
+        Update: {
+          active_date?: string
+          country_code?: string | null
+          created_at?: string
+          id?: string
+          is_sample?: boolean
+          options?: Json
+          question?: string
+          results?: Json
         }
         Relationships: []
       }
@@ -900,6 +1052,103 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      pa_index_points: {
+        Row: {
+          created_at: string
+          id: string
+          index_id: string
+          period: string
+          value: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          index_id: string
+          period: string
+          value: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          index_id?: string
+          period?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_index_points_index_id_fkey"
+            columns: ["index_id"]
+            isOneToOne: false
+            referencedRelation: "pa_indexes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_indexes: {
+        Row: {
+          category_id: string | null
+          change_value: number | null
+          country_code: string | null
+          created_at: string
+          description: string | null
+          id: string
+          is_published: boolean
+          is_sample: boolean
+          latest_value: number | null
+          methodology_note: string | null
+          name: string
+          slug: string
+          sort_order: number
+          source_standard: string | null
+          unit: string | null
+          updated_at: string
+        }
+        Insert: {
+          category_id?: string | null
+          change_value?: number | null
+          country_code?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          is_sample?: boolean
+          latest_value?: number | null
+          methodology_note?: string | null
+          name: string
+          slug: string
+          sort_order?: number
+          source_standard?: string | null
+          unit?: string | null
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string | null
+          change_value?: number | null
+          country_code?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          is_sample?: boolean
+          latest_value?: number | null
+          methodology_note?: string | null
+          name?: string
+          slug?: string
+          sort_order?: number
+          source_standard?: string | null
+          unit?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_indexes_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "pa_categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pa_market_outcomes: {
         Row: {
@@ -1111,14 +1360,245 @@ export type Database = {
         }
         Relationships: []
       }
+      pa_podcast_episodes: {
+        Row: {
+          audio_url: string | null
+          created_at: string
+          description: string | null
+          duration_label: string | null
+          guest_name: string | null
+          guest_org: string | null
+          guest_title: string | null
+          id: string
+          is_published: boolean
+          linked_market_slug: string | null
+          published_at: string
+          slug: string
+          title: string
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
+          audio_url?: string | null
+          created_at?: string
+          description?: string | null
+          duration_label?: string | null
+          guest_name?: string | null
+          guest_org?: string | null
+          guest_title?: string | null
+          id?: string
+          is_published?: boolean
+          linked_market_slug?: string | null
+          published_at?: string
+          slug: string
+          title: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          audio_url?: string | null
+          created_at?: string
+          description?: string | null
+          duration_label?: string | null
+          guest_name?: string | null
+          guest_org?: string | null
+          guest_title?: string | null
+          id?: string
+          is_published?: boolean
+          linked_market_slug?: string | null
+          published_at?: string
+          slug?: string
+          title?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Relationships: []
+      }
+      pa_poll_answers: {
+        Row: {
+          created_at: string
+          id: string
+          option_id: string | null
+          question_id: string
+          response_id: string
+          value_numeric: number | null
+          value_text: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          option_id?: string | null
+          question_id: string
+          response_id: string
+          value_numeric?: number | null
+          value_text?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          option_id?: string | null
+          question_id?: string
+          response_id?: string
+          value_numeric?: number | null
+          value_text?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_poll_answers_option_id_fkey"
+            columns: ["option_id"]
+            isOneToOne: false
+            referencedRelation: "pa_poll_question_options"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pa_poll_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "pa_poll_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pa_poll_answers_response_id_fkey"
+            columns: ["response_id"]
+            isOneToOne: false
+            referencedRelation: "pa_poll_responses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_poll_question_options: {
+        Row: {
+          created_at: string
+          id: string
+          label: string
+          question_id: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          label: string
+          question_id: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          label?: string
+          question_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_poll_question_options_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "pa_poll_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_poll_questions: {
+        Row: {
+          created_at: string
+          id: string
+          kind: Database["public"]["Enums"]["pa_poll_question_kind"]
+          poll_id: string
+          prompt: string
+          required: boolean
+          scale_max: number | null
+          scale_min: number | null
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["pa_poll_question_kind"]
+          poll_id: string
+          prompt: string
+          required?: boolean
+          scale_max?: number | null
+          scale_min?: number | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["pa_poll_question_kind"]
+          poll_id?: string
+          prompt?: string
+          required?: boolean
+          scale_max?: number | null
+          scale_min?: number | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_poll_questions_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "pa_polls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_poll_responses: {
+        Row: {
+          completed_at: string
+          created_at: string
+          id: string
+          poll_id: string
+          reward_kes: number
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string
+          created_at?: string
+          id?: string
+          poll_id: string
+          reward_kes?: number
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          created_at?: string
+          id?: string
+          poll_id?: string
+          reward_kes?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_poll_responses_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "pa_polls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pa_polls: {
         Row: {
           category_id: string | null
           closes_at: string | null
+          completion_reward_kes: number | null
+          country_code: string
           created_at: string
+          cross_country: Json | null
+          description: string | null
+          est_minutes: number | null
           id: string
+          index_slug: string | null
+          kind: string
+          methodology_note: string | null
           opens_at: string | null
+          preview_enabled: boolean
+          purpose: string | null
           question: string
+          respondent_count: number
           reward_kes: number
           slug: string
           sponsor_logo_url: string | null
@@ -1127,14 +1607,26 @@ export type Database = {
           summary: string | null
           title: string
           updated_at: string
+          what_it_measures: string | null
         }
         Insert: {
           category_id?: string | null
           closes_at?: string | null
+          completion_reward_kes?: number | null
+          country_code?: string
           created_at?: string
+          cross_country?: Json | null
+          description?: string | null
+          est_minutes?: number | null
           id?: string
+          index_slug?: string | null
+          kind?: string
+          methodology_note?: string | null
           opens_at?: string | null
+          preview_enabled?: boolean
+          purpose?: string | null
           question: string
+          respondent_count?: number
           reward_kes?: number
           slug: string
           sponsor_logo_url?: string | null
@@ -1143,14 +1635,26 @@ export type Database = {
           summary?: string | null
           title: string
           updated_at?: string
+          what_it_measures?: string | null
         }
         Update: {
           category_id?: string | null
           closes_at?: string | null
+          completion_reward_kes?: number | null
+          country_code?: string
           created_at?: string
+          cross_country?: Json | null
+          description?: string | null
+          est_minutes?: number | null
           id?: string
+          index_slug?: string | null
+          kind?: string
+          methodology_note?: string | null
           opens_at?: string | null
+          preview_enabled?: boolean
+          purpose?: string | null
           question?: string
+          respondent_count?: number
           reward_kes?: number
           slug?: string
           sponsor_logo_url?: string | null
@@ -1159,6 +1663,7 @@ export type Database = {
           summary?: string | null
           title?: string
           updated_at?: string
+          what_it_measures?: string | null
         }
         Relationships: [
           {
@@ -1262,6 +1767,174 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      pa_ranking_entries: {
+        Row: {
+          change: number | null
+          created_at: string
+          id: string
+          label: string
+          logo_url: string | null
+          rank: number
+          ranking_id: string
+          score: number | null
+        }
+        Insert: {
+          change?: number | null
+          created_at?: string
+          id?: string
+          label: string
+          logo_url?: string | null
+          rank: number
+          ranking_id: string
+          score?: number | null
+        }
+        Update: {
+          change?: number | null
+          created_at?: string
+          id?: string
+          label?: string
+          logo_url?: string | null
+          rank?: number
+          ranking_id?: string
+          score?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_ranking_entries_ranking_id_fkey"
+            columns: ["ranking_id"]
+            isOneToOne: false
+            referencedRelation: "pa_rankings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_rankings: {
+        Row: {
+          category_id: string | null
+          country_code: string | null
+          created_at: string
+          description: string | null
+          id: string
+          is_published: boolean
+          is_sample: boolean
+          methodology_note: string | null
+          published_at: string
+          sample_size: number | null
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category_id?: string | null
+          country_code?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          is_sample?: boolean
+          methodology_note?: string | null
+          published_at?: string
+          sample_size?: number | null
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string | null
+          country_code?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_published?: boolean
+          is_sample?: boolean
+          methodology_note?: string | null
+          published_at?: string
+          sample_size?: number | null
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_rankings_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "pa_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pa_reports: {
+        Row: {
+          access: string
+          category_id: string | null
+          contents: Json
+          country_code: string | null
+          cover_url: string | null
+          created_at: string
+          file_url: string | null
+          id: string
+          is_featured: boolean
+          is_published: boolean
+          is_sample: boolean
+          price_kes: number
+          published_at: string
+          sample_url: string | null
+          slug: string
+          summary: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          access?: string
+          category_id?: string | null
+          contents?: Json
+          country_code?: string | null
+          cover_url?: string | null
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          is_featured?: boolean
+          is_published?: boolean
+          is_sample?: boolean
+          price_kes?: number
+          published_at?: string
+          sample_url?: string | null
+          slug: string
+          summary?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          access?: string
+          category_id?: string | null
+          contents?: Json
+          country_code?: string | null
+          cover_url?: string | null
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          is_featured?: boolean
+          is_published?: boolean
+          is_sample?: boolean
+          price_kes?: number
+          published_at?: string
+          sample_url?: string | null
+          slug?: string
+          summary?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_reports_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "pa_categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pa_user_roles: {
         Row: {
@@ -2599,6 +3272,7 @@ export type Database = {
       pa_market_status: "draft" | "open" | "closed" | "resolved" | "void"
       pa_org_kind: "sponsor" | "partner" | "media" | "internal"
       pa_org_member_role: "owner" | "admin" | "editor" | "viewer"
+      pa_poll_question_kind: "single" | "multi" | "scale" | "text"
       pa_poll_status: "draft" | "open" | "closed"
     }
     CompositeTypes: {
@@ -2731,6 +3405,7 @@ export const Constants = {
       pa_market_status: ["draft", "open", "closed", "resolved", "void"],
       pa_org_kind: ["sponsor", "partner", "media", "internal"],
       pa_org_member_role: ["owner", "admin", "editor", "viewer"],
+      pa_poll_question_kind: ["single", "multi", "scale", "text"],
       pa_poll_status: ["draft", "open", "closed"],
     },
   },

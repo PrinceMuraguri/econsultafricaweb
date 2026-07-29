@@ -13,7 +13,7 @@ import { PRO_ENABLED } from "@/lib/features"; // Pro flag: gates Pro nav link
 // Pro flag: the Pro entry is only included in navLinks when PRO_ENABLED is true.
 const navLinks = PRO_ENABLED
   ? [
-      { label: "Why Econsult", href: "/" },
+      { label: "Why Econsult", href: "/why-econsult" },
       { label: "Forecast Arena", href: "/forecast-arena" },
       { label: "Polls", href: "/polls" },
       { label: "Forecast Arena", href: "/forecast-arena-pro", isPro: true },
@@ -25,7 +25,7 @@ const navLinks = PRO_ENABLED
       { label: "Contact", href: "/contact" },
     ]
   : [
-      { label: "Why Econsult", href: "/" },
+      { label: "Why Econsult", href: "/why-econsult" },
       { label: "Forecast Arena", href: "/forecast-arena" },
       { label: "Polls", href: "/polls" },
       { label: "Leaderboard", href: "/leaderboard" },

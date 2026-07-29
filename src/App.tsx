@@ -66,6 +66,7 @@ const App = () => (
             <Routes>
               <Route path="/" element={<OurPhilosophy />} />
               <Route path="/forecast-arena" element={<ForecastArena />} />
+              <Route path="/polls" element={<Polls />} />
               <Route path="/world-cup-2026" element={<WorldCup2026 />} />
               <Route path="/section/smt-vpay" element={<SmtVpay />} />
               <Route path="/smt-vpay" element={<SmtVpay />} />

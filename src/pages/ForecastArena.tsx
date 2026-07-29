@@ -5,7 +5,7 @@ import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";
 import PollCard from "@/components/forecast/PollCard";
 import { usePolls } from "@/hooks/use-polls";
-import { Shield, Zap, Globe, ChevronDown, ChevronUp, ArrowRight, Search, X, Flame } from "lucide-react";
+import { Shield, Zap, Globe, ChevronDown, ChevronUp, ArrowRight, ArrowLeft, Search, X, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
@@ -172,6 +172,9 @@ const ForecastArena = () => {
               </h1>
               <p className="text-sm md:text-base text-accent font-semibold tracking-wide mt-1">Africa's First Human + AI Economic Prediction Platform</p>
               <p className="text-xs text-background/50 tracking-wide mt-0.5">Collective intelligence for the public good</p>
+              <Link to="/" className="inline-flex items-center gap-1 text-xs text-background/60 hover:text-background/90 mt-2 transition-colors">
+                <ArrowLeft className="w-3.5 h-3.5" /> Back to Econsult Africa
+              </Link>
               <p className="text-lg md:text-xl font-bold text-background/90 mt-2">
                 Your Voice. <span className="text-accent">Africa's Future.</span>
               </p>

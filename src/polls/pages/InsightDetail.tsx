@@ -73,7 +73,7 @@ export default function ArticlePage() {
 
         <header className="mt-6">
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-            <ThemeIcon name=<ThemeIcon name={(article.category as any)?.icon} /> /> {(article.category as any)?.name ?? "Insight"}
+            <ThemeIcon name={(article.category as any)?.icon} /> {(article.category as any)?.name ?? "Insight"}
             {article.country_code ? ` · ${article.country_code}` : ""}
             {article.article_type ? ` · ${article.article_type}` : ""}
           </p>

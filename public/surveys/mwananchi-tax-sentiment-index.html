@@ -1070,7 +1070,7 @@ function showToast(msg){
 
 el.next.onclick=function(){
   var F=flow();
-  if(pos<F.length && F[pos].type==="consent" && el.next.disabled){
+  if(pos<F.length && F[pos].type==="consent" && el.next.classList.contains("locked")){
     showToast("Please scroll through the consent information so you can review it before continuing.");
     return;
   }
@@ -1085,7 +1085,7 @@ document.addEventListener("keydown",function(e){
   if(t.matches&&t.matches("input,textarea,select")){
     if(e.key==="Enter"&&!t.matches("textarea")){
       var F=flow();
-      if(pos<F.length && F[pos].type==="consent" && el.next.disabled){
+      if(pos<F.length && F[pos].type==="consent" && el.next.classList.contains("locked")){
         e.preventDefault();
         showToast("Please scroll through the consent information so you can review it before continuing.");
         return;
@@ -1096,7 +1096,7 @@ document.addEventListener("keydown",function(e){
   }
   if(e.key==="Enter"&&el.next.style.display!=="none"){
     var F=flow();
-    if(pos<F.length && F[pos].type==="consent" && el.next.disabled){
+    if(pos<F.length && F[pos].type==="consent" && el.next.classList.contains("locked")){
       showToast("Please scroll through the consent information so you can review it before continuing.");
       return;
     }

@@ -45,6 +45,10 @@ export default function PollsRoutes() {
         <Route path="insights" element={<Insights />} />
         <Route path="insights/:slug" element={<InsightDetail />} />
         <Route path="indexes" element={<Indexes />} />
+        <Route
+          path="indexes/mwananchi-tax-sentiment-index"
+          element={<MwananchiTaxSentimentSurvey />}
+        />
         <Route path="indexes/:slug" element={<IndexDetail />} />
         <Route path="rankings" element={<Rankings />} />
         <Route path="rankings/:slug" element={<RankingDetail />} />

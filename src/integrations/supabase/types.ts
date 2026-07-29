@@ -1150,6 +1150,48 @@ export type Database = {
           },
         ]
       }
+      pa_ledger_entries: {
+        Row: {
+          amount_kes: number
+          created_at: string
+          created_by: string | null
+          currency: string
+          entry_type: Database["public"]["Enums"]["pa_ledger_entry_type"]
+          id: string
+          idempotency_key: string | null
+          memo: string
+          source_id: string | null
+          source_type: string | null
+          user_id: string
+        }
+        Insert: {
+          amount_kes: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          entry_type: Database["public"]["Enums"]["pa_ledger_entry_type"]
+          id?: string
+          idempotency_key?: string | null
+          memo: string
+          source_id?: string | null
+          source_type?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_kes?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          entry_type?: Database["public"]["Enums"]["pa_ledger_entry_type"]
+          id?: string
+          idempotency_key?: string | null
+          memo?: string
+          source_id?: string | null
+          source_type?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       pa_market_outcomes: {
         Row: {
           created_at: string
@@ -1326,6 +1368,87 @@ export type Database = {
           website?: string | null
         }
         Relationships: []
+      }
+      pa_payment_transactions: {
+        Row: {
+          amount_kes: number
+          batch_id: string | null
+          channel: string | null
+          created_at: string
+          currency: string
+          direction: Database["public"]["Enums"]["pa_payment_direction"]
+          failure_reason: string | null
+          id: string
+          ledger_entry_id: string | null
+          metadata: Json
+          mpesa_phone: string | null
+          payout_request_id: string | null
+          provider: string
+          provider_reference: string | null
+          provider_status: Database["public"]["Enums"]["pa_payment_status"]
+          purpose: Database["public"]["Enums"]["pa_payment_purpose"]
+          recipient_code: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          amount_kes: number
+          batch_id?: string | null
+          channel?: string | null
+          created_at?: string
+          currency?: string
+          direction: Database["public"]["Enums"]["pa_payment_direction"]
+          failure_reason?: string | null
+          id?: string
+          ledger_entry_id?: string | null
+          metadata?: Json
+          mpesa_phone?: string | null
+          payout_request_id?: string | null
+          provider?: string
+          provider_reference?: string | null
+          provider_status?: Database["public"]["Enums"]["pa_payment_status"]
+          purpose: Database["public"]["Enums"]["pa_payment_purpose"]
+          recipient_code?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          amount_kes?: number
+          batch_id?: string | null
+          channel?: string | null
+          created_at?: string
+          currency?: string
+          direction?: Database["public"]["Enums"]["pa_payment_direction"]
+          failure_reason?: string | null
+          id?: string
+          ledger_entry_id?: string | null
+          metadata?: Json
+          mpesa_phone?: string | null
+          payout_request_id?: string | null
+          provider?: string
+          provider_reference?: string | null
+          provider_status?: Database["public"]["Enums"]["pa_payment_status"]
+          purpose?: Database["public"]["Enums"]["pa_payment_purpose"]
+          recipient_code?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_payment_transactions_ledger_entry_id_fkey"
+            columns: ["ledger_entry_id"]
+            isOneToOne: false
+            referencedRelation: "pa_ledger_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pa_payment_transactions_payout_request_id_fkey"
+            columns: ["payout_request_id"]
+            isOneToOne: false
+            referencedRelation: "pa_payout_requests"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pa_payout_requests: {
         Row: {
@@ -1729,14 +1852,88 @@ export type Database = {
           },
         ]
       }
+      pa_prize_pools: {
+        Row: {
+          completion_budget_kes: number
+          created_at: string
+          disbursed_kes: number
+          funding_status: string
+          id: string
+          is_pass_through: boolean
+          market_id: string | null
+          notes: string | null
+          poll_id: string | null
+          prize_amount_kes: number
+          sponsor_org_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          completion_budget_kes?: number
+          created_at?: string
+          disbursed_kes?: number
+          funding_status?: string
+          id?: string
+          is_pass_through?: boolean
+          market_id?: string | null
+          notes?: string | null
+          poll_id?: string | null
+          prize_amount_kes?: number
+          sponsor_org_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          completion_budget_kes?: number
+          created_at?: string
+          disbursed_kes?: number
+          funding_status?: string
+          id?: string
+          is_pass_through?: boolean
+          market_id?: string | null
+          notes?: string | null
+          poll_id?: string | null
+          prize_amount_kes?: number
+          sponsor_org_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_prize_pools_market_id_fkey"
+            columns: ["market_id"]
+            isOneToOne: false
+            referencedRelation: "pa_markets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pa_prize_pools_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "pa_polls"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pa_prize_pools_sponsor_org_id_fkey"
+            columns: ["sponsor_org_id"]
+            isOneToOne: false
+            referencedRelation: "pa_organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pa_profiles: {
         Row: {
           avatar_url: string | null
           country: string | null
           created_at: string
           display_name: string | null
+          email_verified_cached: boolean
           id: string
           locale: string | null
+          mpesa_phone: string | null
+          mpesa_phone_verified: boolean
+          mpesa_verified_at: string | null
+          payouts_blocked: boolean
+          payouts_blocked_reason: string | null
+          paystack_recipient_code: string | null
           persona: string | null
           phone: string | null
           region: string | null
@@ -1747,8 +1944,15 @@ export type Database = {
           country?: string | null
           created_at?: string
           display_name?: string | null
+          email_verified_cached?: boolean
           id: string
           locale?: string | null
+          mpesa_phone?: string | null
+          mpesa_phone_verified?: boolean
+          mpesa_verified_at?: string | null
+          payouts_blocked?: boolean
+          payouts_blocked_reason?: string | null
+          paystack_recipient_code?: string | null
           persona?: string | null
           phone?: string | null
           region?: string | null
@@ -1759,8 +1963,15 @@ export type Database = {
           country?: string | null
           created_at?: string
           display_name?: string | null
+          email_verified_cached?: boolean
           id?: string
           locale?: string | null
+          mpesa_phone?: string | null
+          mpesa_phone_verified?: boolean
+          mpesa_verified_at?: string | null
+          payouts_blocked?: boolean
+          payouts_blocked_reason?: string | null
+          paystack_recipient_code?: string | null
           persona?: string | null
           phone?: string | null
           region?: string | null
@@ -1953,6 +2164,36 @@ export type Database = {
           created_at?: string
           id?: string
           role?: Database["public"]["Enums"]["pa_app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      pa_wallet_balances: {
+        Row: {
+          available_kes: number
+          lifetime_rewards_kes: number
+          lifetime_winnings_kes: number
+          lifetime_withdrawn_kes: number
+          pending_payout_kes: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          available_kes?: number
+          lifetime_rewards_kes?: number
+          lifetime_winnings_kes?: number
+          lifetime_withdrawn_kes?: number
+          pending_payout_kes?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          available_kes?: number
+          lifetime_rewards_kes?: number
+          lifetime_winnings_kes?: number
+          lifetime_withdrawn_kes?: number
+          pending_payout_kes?: number
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
@@ -3019,6 +3260,15 @@ export type Database = {
         }
         Relationships: []
       }
+      pa_v_ledger_integrity: {
+        Row: {
+          cached_available: number | null
+          drift: number | null
+          ledger_sum: number | null
+          user_id: string | null
+        }
+        Relationships: []
+      }
       payout_winners: {
         Row: {
           country_code: string | null
@@ -3254,6 +3504,28 @@ export type Database = {
         }
         Returns: number
       }
+      pa_complete_survey_reward: {
+        Args: { p_response_id: string }
+        Returns: number
+      }
+      pa_place_prediction: {
+        Args: {
+          p_confidence?: number
+          p_market_id: string
+          p_outcome_id: string
+          p_stake_kes?: number
+        }
+        Returns: string
+      }
+      pa_request_payout: { Args: { p_amount_kes: number }; Returns: string }
+      pa_resolve_market: {
+        Args: {
+          p_market_id: string
+          p_resolution_notes?: string
+          p_winning_outcome_id: string
+        }
+        Returns: undefined
+      }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {
@@ -3269,9 +3541,32 @@ export type Database = {
     }
     Enums: {
       pa_app_role: "admin" | "moderator" | "user" | "sponsor" | "partner"
+      pa_ledger_entry_type:
+        | "survey_reward"
+        | "prediction_winning"
+        | "referral_bonus"
+        | "deposit"
+        | "stake_debit"
+        | "stake_refund"
+        | "payout_debit"
+        | "payout_reversal"
+        | "adjustment"
       pa_market_status: "draft" | "open" | "closed" | "resolved" | "void"
       pa_org_kind: "sponsor" | "partner" | "media" | "internal"
       pa_org_member_role: "owner" | "admin" | "editor" | "viewer"
+      pa_payment_direction: "collection" | "payout"
+      pa_payment_purpose:
+        | "deposit"
+        | "report_purchase"
+        | "subscription"
+        | "withdrawal"
+        | "prize_payout"
+      pa_payment_status:
+        | "pending"
+        | "processing"
+        | "success"
+        | "failed"
+        | "reversed"
       pa_poll_question_kind: "single" | "multi" | "scale" | "text"
       pa_poll_status: "draft" | "open" | "closed"
     }
@@ -3402,9 +3697,35 @@ export const Constants = {
   public: {
     Enums: {
       pa_app_role: ["admin", "moderator", "user", "sponsor", "partner"],
+      pa_ledger_entry_type: [
+        "survey_reward",
+        "prediction_winning",
+        "referral_bonus",
+        "deposit",
+        "stake_debit",
+        "stake_refund",
+        "payout_debit",
+        "payout_reversal",
+        "adjustment",
+      ],
       pa_market_status: ["draft", "open", "closed", "resolved", "void"],
       pa_org_kind: ["sponsor", "partner", "media", "internal"],
       pa_org_member_role: ["owner", "admin", "editor", "viewer"],
+      pa_payment_direction: ["collection", "payout"],
+      pa_payment_purpose: [
+        "deposit",
+        "report_purchase",
+        "subscription",
+        "withdrawal",
+        "prize_payout",
+      ],
+      pa_payment_status: [
+        "pending",
+        "processing",
+        "success",
+        "failed",
+        "reversed",
+      ],
       pa_poll_question_kind: ["single", "multi", "scale", "text"],
       pa_poll_status: ["draft", "open", "closed"],
     },

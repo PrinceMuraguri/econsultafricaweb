@@ -626,6 +626,7 @@ function render(){
   if(pos>=F.length) pos=F.length-1;
   var sc=F[pos];
   el.card.className="card "+(dir>0?"f":"b");
+  el.next.classList.remove("locked");el.next.setAttribute("aria-disabled","false");
   if(ended) return paintEnd();
   progress(F);
   if(sc.type==="welcome") return paintWelcome();

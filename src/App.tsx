@@ -9,6 +9,7 @@ import CartDrawer from "@/components/CartDrawer";
 import ScrollToTop from "@/components/ScrollToTop";
 import ForecastArena from "./pages/ForecastArena.tsx";
 import OurPhilosophy from "./pages/OurPhilosophy.tsx";
+import Index from "./pages/Index.tsx";
 import Kenya2026 from "./pages/Kenya2026.tsx";
 import IntelligenceMarketplace from "./pages/IntelligenceMarketplace.tsx";
 import Insights from "./pages/Insights.tsx";

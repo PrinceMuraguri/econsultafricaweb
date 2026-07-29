@@ -9,6 +9,7 @@ import CartDrawer from "@/components/CartDrawer";
 import ScrollToTop from "@/components/ScrollToTop";
 import ForecastArena from "./pages/ForecastArena.tsx";
 import OurPhilosophy from "./pages/OurPhilosophy.tsx";
+import Index from "./pages/Index.tsx";
 import Kenya2026 from "./pages/Kenya2026.tsx";
 import IntelligenceMarketplace from "./pages/IntelligenceMarketplace.tsx";
 import Insights from "./pages/Insights.tsx";
@@ -64,7 +65,8 @@ const App = () => (
             {/* Single, app-wide mount — fires on any Pro surface when proMode === 'demo' */}
             <DemoOnboardingModal />
             <Routes>
-              <Route path="/" element={<OurPhilosophy />} />
+              <Route path="/" element={<Index />} />
+              <Route path="/why-econsult" element={<OurPhilosophy />} />
               <Route path="/forecast-arena" element={<ForecastArena />} />
               <Route path="/polls" element={<Polls />} />
               <Route path="/world-cup-2026" element={<WorldCup2026 />} />
@@ -72,7 +74,7 @@ const App = () => (
               <Route path="/smt-vpay" element={<SmtVpay />} />
               <Route path="/section/smt-presentation" element={<SmtPresentation />} />
               <Route path="/smt-presentation" element={<SmtPresentation />} />
-              <Route path="/our-philosophy" element={<Navigate to="/" replace />} />
+              <Route path="/our-philosophy" element={<Navigate to="/why-econsult" replace />} />
               <Route path="/intelligence-marketplace" element={<IntelligenceMarketplace />} />
               <Route path="/kenya-2026" element={<Kenya2026 />} />
               <Route path="/insights" element={<Insights />} />

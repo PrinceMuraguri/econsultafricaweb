@@ -271,6 +271,15 @@ input.free:focus,textarea.free:focus,select.free:focus{outline:none;border-color
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
   #field{display:none}
 }
+
+/* ---- toast notification for consent scroll nudge ---- */
+#toast{position:fixed;left:50%;bottom:calc(var(--bar) + 16px);transform:translateX(-50%) translateY(12px);
+  z-index:60;max-width:min(480px,calc(100% - 32px));padding:13px 18px;border-radius:6px;
+  background:var(--navy);color:#fff;font-size:13px;line-height:1.5;box-shadow:0 12px 30px rgba(27,42,65,.22);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#toast b{display:block;font-size:12px;font-weight:600;color:var(--orange);margin-bottom:3px}
+@media (max-width:760px){#toast{bottom:calc(var(--bar) + 12px);font-size:12.5px;padding:12px 16px}}
 </style>
 </head>
 <body>

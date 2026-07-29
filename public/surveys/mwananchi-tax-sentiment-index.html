@@ -109,6 +109,11 @@ input.free:focus,textarea.free:focus,select.free:focus{outline:none;border-color
 .err{font-size:12px;color:var(--risk);margin-top:6px;display:none}
 .err.on{display:block}
 .err.soft{color:var(--blue)}
+/* inline continue for typed answers, so the phone keypad never hides the action */
+.inlinenext{display:none}
+@media (max-width:820px),(hover:none){
+  .inlinenext{display:inline-flex;margin-top:14px;width:100%;justify-content:center}
+}
 .enc{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);
   font-size:13px;color:var(--blue);font-weight:500}
 
@@ -723,8 +728,16 @@ function paintItem(it,F){
   if(it.help) h+='<p class="helper">'+esc(it.help)+'</p>';
   h+=BUILD[it.kind](it);
   h+='<p class="err" id="err"></p>';
+  if(it.kind==="text"||it.kind==="textarea"||it.kind==="select")
+    h+='<button type="button" class="btn pri inlinenext" id="inlineNext">Continue →</button>';
   el.card.innerHTML=h;
   WIRE[it.kind](it);
+  var inl=qs("#inlineNext");
+  if(inl) inl.onclick=function(){
+    var f=el.card.querySelector("input.free,textarea.free,select.free");
+    if(f) f.blur();
+    el.next.click();
+  };
   gate(it);
   announce(it.q);
 }
@@ -925,6 +938,7 @@ function gate(it){
   var e=qs("#err");
   if(e){e.textContent=msg;e.className="err"+(msg?" on":"")+(soft?" soft":"");}
   el.next.disabled=!hard;
+  var _in=qs("#inlineNext");if(_in)_in.disabled=!hard;
 }
 function nudge(it){
   var e=qs("#err");if(!e)return;

@@ -47,6 +47,13 @@
     --gold: 13 88% 63%;
     --gold-foreground: 0 0% 100%;
     --surface-elevated: 0 0% 100%;
+
+    /* Polls Hub (Forecast Arena) tokens — mapped to the Econsult palette */
+    --forecast-ink: 224 30% 15%;
+    --forecast-gold: 13 88% 63%;
+    --signal-blue: 226 55% 49%;
+    --arena-coral: 13 88% 63%;
+    --arena-night: 224 30% 12%;
   }
 
   .dark {
@@ -72,6 +79,13 @@
     --surface-elevated: 224 25% 15%;
     --gold: 13 88% 63%;
     --gold-foreground: 0 0% 100%;
+
+    /* Polls Hub (Forecast Arena) tokens */
+    --forecast-ink: 224 30% 8%;
+    --forecast-gold: 13 88% 63%;
+    --signal-blue: 226 55% 60%;
+    --arena-coral: 13 88% 63%;
+    --arena-night: 224 30% 8%;
   }
 }
 

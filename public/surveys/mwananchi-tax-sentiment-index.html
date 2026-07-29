@@ -1055,7 +1055,25 @@ function step(d){
   }
   render();
 }
-el.next.onclick=function(){step(1);};
+
+/* ---------- toast notification for consent scroll nudge ---------- */
+var _toastT=null;
+function showToast(msg){
+  var t=qs("#toast");if(!t)return;
+  t.querySelector("span").textContent=msg;
+  t.classList.add("on");
+  if(_toastT) clearTimeout(_toastT);
+  _toastT=setTimeout(function(){t.classList.remove("on");},3500);
+}
+
+el.next.onclick=function(){
+  var F=flow();
+  if(pos<F.length && F[pos].type==="consent" && el.next.disabled){
+    showToast("Please scroll through the consent information so you can review it before continuing.");
+    return;
+  }
+  step(1);
+};
 el.back.onclick=function(){step(-1);};
 el.skip.onclick=function(){var F=flow(),sc=F[pos];
   if(sc.type==="item")delete A[item(sc.id).id];step(1);};

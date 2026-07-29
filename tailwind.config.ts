@@ -48,6 +48,12 @@ export default {
           DEFAULT: "hsl(var(--gold))",
           foreground: "hsl(var(--gold-foreground))",
         },
+        /* Polls Hub (Forecast Arena) palette, mapped to Econsult brand colors */
+        "forecast-ink": "hsl(var(--forecast-ink))",
+        "forecast-gold": "hsl(var(--forecast-gold))",
+        "signal-blue": "hsl(var(--signal-blue))",
+        "arena-coral": "hsl(var(--arena-coral))",
+        "arena-night": "hsl(var(--arena-night))",
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",

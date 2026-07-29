@@ -30,9 +30,9 @@ export default function MwananchiTaxSentimentSurvey() {
         <button
           onClick={() => setStarted(false)}
           aria-label="Exit survey"
-          className="absolute right-3 top-3 z-10 rounded-full border border-border bg-card/90 p-2 text-muted-foreground shadow-sm backdrop-blur transition-colors hover:text-foreground"
+          className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur transition-colors hover:text-foreground"
         >
-          <X className="h-4 w-4" />
+          <X className="h-3.5 w-3.5" /> Exit
         </button>
       </div>
     );

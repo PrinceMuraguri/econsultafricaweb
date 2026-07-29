@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useMemo } from "react";
@@ -7,7 +8,6 @@ import { PartnerBar } from "@/polls/components/partner-bar";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { listReports, listThemes } from "@/polls/lib/insights.functions";
-import { ThemeIcon } from "@/polls/components/theme-icon";
 
 function priceLabel(r: any) {
   if (r.access === "free" || !r.price_kes) return "Free";

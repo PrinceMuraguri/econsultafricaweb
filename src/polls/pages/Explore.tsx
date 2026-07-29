@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -7,7 +8,6 @@ import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { listThemes, listCountries } from "@/polls/lib/insights.functions";
 import { listPollsCatalogue } from "@/polls/lib/explore.functions";
-import { ThemeIcon } from "@/polls/components/theme-icon";
 
 export default function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();

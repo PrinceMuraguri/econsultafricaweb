@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { SiteShell } from "@/polls/components/site-shell";
@@ -6,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { getRanking } from "@/polls/lib/insights.functions";
-import { ThemeIcon } from "@/polls/components/theme-icon";
 
 export default function RankingDetail() {
   const { slug = "" } = useParams();

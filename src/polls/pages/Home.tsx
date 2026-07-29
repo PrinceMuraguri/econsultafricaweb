@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { motion } from "framer-motion";
 import { ArrowRight, Search, Coins, LineChart as LineChartIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -20,7 +21,6 @@ import { pPath } from "@/polls/lib/paths";
 import { listArenaMarkets } from "@/polls/lib/arena.functions";
 import { listFeatureFlags } from "@/polls/lib/feature-flags.functions";
 import {
-import { ThemeIcon } from "@/polls/components/theme-icon";
   listFeaturedArticles,
   listArticles,
   listThemes,

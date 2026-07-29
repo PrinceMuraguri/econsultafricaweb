@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 import { Menu, Search } from "lucide-react";
@@ -11,7 +12,6 @@ import { CommandPalette, useCommandPalette } from "@/polls/components/command-pa
 import { CountrySelector } from "@/polls/components/country-selector";
 import { listThemes } from "@/polls/lib/insights.functions";
 import { pPath } from "@/polls/lib/paths";
-import { ThemeIcon } from "@/polls/components/theme-icon";
 
 const byType = [
   { to: "/insights", label: "Articles" },

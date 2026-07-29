@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -18,7 +19,6 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/polls/lib/auth-context";
 import SEO from "@/components/SEO";
 import {
-import { ThemeIcon } from "@/polls/components/theme-icon";
   listFeaturedArticles,
   listArticles,
   listThemes,

@@ -1,3 +1,4 @@
+import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { SiteShell } from "@/polls/components/site-shell";
@@ -7,7 +8,6 @@ import { useAuth } from "@/polls/lib/auth-context";
 import SEO from "@/components/SEO";
 import { pPath } from "@/polls/lib/paths";
 import { getReport, listReports } from "@/polls/lib/insights.functions";
-import { ThemeIcon } from "@/polls/components/theme-icon";
 
 export default function ReportDetail() {
   const { slug = "" } = useParams();

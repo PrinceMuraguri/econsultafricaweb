@@ -1,7 +1,7 @@
 import { ThemeIcon } from "@/polls/components/theme-icon";
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
-import { Menu, Search } from "lucide-react";
+import { Menu, Search, ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -37,11 +37,20 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-          <Link to={pPath("/")} className="flex items-center gap-3">
-            <span className="font-display text-xl font-bold tracking-tight">
-              Forecast Arena
-            </span>
-          </Link>
+          <div className="flex flex-col">
+            <Link to={pPath("/")} className="flex items-center gap-3">
+              <span className="font-display text-xl font-bold tracking-tight">
+                Forecast Arena
+              </span>
+            </Link>
+            <Link
+              to="/"
+              className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-primary transition-colors"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              Back to Econsult Africa
+            </Link>
+          </div>
 
           {!isAuthenticated && (
             <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
@@ -142,6 +151,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {mobileOpen && (
           <div className="border-t border-border md:hidden">
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 text-sm font-medium">
+              <Link
+                to="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2 rounded-md px-2 py-2 text-primary hover:bg-muted"
+              >
+                <ArrowLeft className="h-4 w-4" /> Back to Econsult Africa
+              </Link>
               <button
                 onClick={() => {
                   setMobileOpen(false);

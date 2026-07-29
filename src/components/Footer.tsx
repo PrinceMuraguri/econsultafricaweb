@@ -14,7 +14,7 @@ const footerLinks = [
   {
     title: "Explore",
     links: [
-      { label: "Why Econsult", href: "/" },
+      { label: "Why Econsult", href: "/why-econsult" },
       { label: "Insights & Media", href: "/insights" },
       { label: "About Us", href: "/about" },
       { label: "Contact", href: "/contact" },

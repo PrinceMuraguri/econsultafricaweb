@@ -201,7 +201,7 @@ function PollCard({ poll, countries }: { poll: any; countries: any[] }) {
     >
       <div className="flex items-center justify-between text-[10px] uppercase tracking-widest">
         <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-muted-foreground">
-          <ThemeIcon name=<ThemeIcon name={poll.category?.icon} /> /> {poll.category?.name ?? "Theme"}
+          <ThemeIcon name={poll.category?.icon} /> {poll.category?.name ?? "Theme"}
         </span>
         <span className="text-muted-foreground">
           <span className="flag-emoji">{country?.flag_emoji}</span> {country?.name ?? poll.country_code}

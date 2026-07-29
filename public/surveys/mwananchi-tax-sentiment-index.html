@@ -938,6 +938,7 @@ function gate(it){
   var e=qs("#err");
   if(e){e.textContent=msg;e.className="err"+(msg?" on":"")+(soft?" soft":"");}
   el.next.disabled=!hard;
+  var _in=qs("#inlineNext");if(_in)_in.disabled=!hard;
 }
 function nudge(it){
   var e=qs("#err");if(!e)return;

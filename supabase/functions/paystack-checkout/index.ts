@@ -46,8 +46,8 @@ Deno.serve(async (req) => {
       });
     }
 
-    // amount is in USD (e.g. 495 for $495, or 5 for $5 wallet deposit)
-    const amountUsd = amount || 495;
+    // amount is in USD (e.g. 100 for $100, or 5 for $5 wallet deposit)
+    const amountUsd = amount || 100;
     
     // Determine local currency — default KES, frontend can pass currency
     const localCurrency = (reqCurrency || 'KES').toUpperCase();

@@ -30,7 +30,7 @@ const tiers = [
     icon: Globe,
     title: "Kenya 2026 Economic Outlook",
     description: "120+ page flagship report. GDP, inflation, currency, fiscal policy, and 10 sector deep-dives. The definitive intelligence product for Kenya.",
-    price: "$495",
+    price: "$100",
     priceNote: "Single organization license",
     purchaseHref: "/kenya-2026",
     sampleHref: "/sample-report",

@@ -340,7 +340,7 @@ const Index = () => {
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5}
               className="flex flex-col sm:flex-row gap-4 mb-4">
                 <Button variant="hero" size="lg" className="hover-sink" asChild>
-                  <Link to="/kenya-2026">Buy Full Report — $495 <ArrowRight className="ml-1" /></Link>
+                  <Link to="/kenya-2026">Buy Full Report — $100 <ArrowRight className="ml-1" /></Link>
                 </Button>
                 <Button variant="hero-outline" size="lg" className="hover-sink" asChild>
                   <Link to="/sample-report">Download Sample</Link>
@@ -369,7 +369,7 @@ const Index = () => {
                   )}
                 </div>
                 <div className="border-t border-primary-foreground/20 pt-6">
-                  <p className="font-display text-4xl font-bold">$495</p>
+                  <p className="font-display text-4xl font-bold">$100</p>
                   <p className="text-xs opacity-60 mt-1">Single organization license</p>
                 </div>
               </div>

@@ -70,7 +70,7 @@ const Kenya2026 = () => {
           brand: { "@type": "Brand", name: "Econsult Africa" },
           offers: {
             "@type": "Offer",
-            price: "495",
+            price: "100",
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
             url: "https://econsult.africa/kenya-2026",
@@ -104,7 +104,7 @@ const Kenya2026 = () => {
                 />
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button variant="hero" size="lg" className="hover-sink" onClick={handlePurchase} disabled={loading}>
-                    {loading ? "Processing…" : "Buy Full Report — $495"} <ArrowRight className="ml-1" />
+                    {loading ? "Processing…" : "Buy Full Report — $100"} <ArrowRight className="ml-1" />
                   </Button>
                   <Button variant="hero-outline" size="lg" className="hover-sink" asChild>
                     <Link to="/sample-report">Download Sample</Link>
@@ -149,7 +149,7 @@ const Kenya2026 = () => {
                 </div>
                 <div className="border-t border-primary-foreground/20 pt-6">
                   <p className="font-mono text-xs opacity-60 mb-1">Investment</p>
-                  <p className="font-display text-4xl font-bold mb-1">$495</p>
+                  <p className="font-display text-4xl font-bold mb-1">$100</p>
                   <p className="text-xs opacity-60 mb-6">Single organization license</p>
                   <Button variant="gold" size="lg" className="w-full hover-sink" onClick={handlePurchase} disabled={loading}>
                     {loading ? "Processing…" : "Purchase Now"}

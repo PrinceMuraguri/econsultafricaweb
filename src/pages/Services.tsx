@@ -14,7 +14,7 @@ const services = [
     icon: FileText, number: "01", title: "Country Economic Outlook Reports",
     description: "A comprehensive macro-to-micro analysis of a country's economic trajectory. Global, regional, and local dynamics unpacked through data, theory, and real-world insight.",
     deliverable: "120+ page PDF report with quarterly supplements",
-    price: "From $495",
+    price: "From $100",
     href: "/kenya-2026",
     ctaLabel: "View Kenya Report",
   },

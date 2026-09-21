@@ -38,7 +38,7 @@ const SectorBriefPreview = () => {
   // Use 50 pages for the Kenya country report, 8 for everything else
   const isCountryReport = decodedFilename.includes("kenya-oil-shortage") || decodedFilename.includes("Kenya_2026_Sample") || decodedFilename.includes("Kenya_2026_Economic_Outlook");
   const maxPages = isCountryReport ? 50 : MAX_PREVIEW_PAGES;
-  const price = isCountryReport ? 495 : 95;
+  const price = isCountryReport ? 100 : 95;
   const productType = isCountryReport ? "country_report" : "sector_brief";
 
   const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null);

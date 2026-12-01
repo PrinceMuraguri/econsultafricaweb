@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 const SURVEYS = [
   { slug: "mwananchi-tax-sentiment-index", label: "Mwananchi Tax Sentiment Index Survey" },
+  { slug: "hisani", label: "Hisani Developer Cohort Questionnaire" },
 ];
 
 export default function SurveyResponsesTab() {

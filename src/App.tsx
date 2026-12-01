@@ -46,6 +46,7 @@ import FiatWhitepaper from "./pages/FiatWhitepaper.tsx";
 import WorldCup2026 from "./pages/WorldCup2026.tsx";
 import SmtVpay from "./pages/SmtVpay.tsx";
 import SmtPresentation from "./pages/SmtPresentation.tsx";
+import HisaniQuestionnaire from "./pages/HisaniQuestionnaire.tsx";
 import PollsRoutes from "./polls/PollsRoutes.tsx";
 import DemoOnboardingModal from "@/components/forecast/DemoOnboardingModal";
 import { PRO_ENABLED } from "@/lib/features"; // Pro flag: gates Pro routes
@@ -74,6 +75,7 @@ const App = () => (
               <Route path="/smt-vpay" element={<SmtVpay />} />
               <Route path="/section/smt-presentation" element={<SmtPresentation />} />
               <Route path="/smt-presentation" element={<SmtPresentation />} />
+              <Route path="/questionnaires/hisani" element={<HisaniQuestionnaire />} />
               <Route path="/our-philosophy" element={<Navigate to="/why-econsult" replace />} />
               <Route path="/intelligence-marketplace" element={<IntelligenceMarketplace />} />
               <Route path="/kenya-2026" element={<Kenya2026 />} />

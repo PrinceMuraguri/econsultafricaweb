@@ -25,19 +25,20 @@ const UserProfile = () => {
   const { data: profileData, isLoading: profileLoading } = useQuery({
     queryKey: ["user-profile", username],
     queryFn: async () => {
+      if (!username) return null;
       // Try display_handle first (anonymized public links), fall back to username for back-compat.
       const byHandle = await supabase
-        .from("user_profiles")
+        .from("community_profiles")
         .select("*")
-        .eq("display_handle", username!)
+        .eq("display_handle", username)
         .maybeSingle();
       if (byHandle.error) throw byHandle.error;
       if (byHandle.data) return byHandle.data;
 
       const byUsername = await supabase
-        .from("user_profiles")
+        .from("community_profiles")
         .select("*")
-        .eq("username", username!)
+        .eq("username", username)
         .maybeSingle();
       if (byUsername.error) throw byUsername.error;
       return byUsername.data;
@@ -48,10 +49,11 @@ const UserProfile = () => {
   const { data: leaderboardEntry } = useQuery({
     queryKey: ["user-leaderboard", profileData?.username],
     queryFn: async () => {
+      if (!profileData?.username) return null;
       const { data, error } = await supabase
         .from("leaderboard_view" as any)
         .select("*")
-        .eq("username", profileData!.username)
+        .eq("username", profileData.username)
         .maybeSingle();
       if (error) throw error;
       return data as any;
@@ -61,29 +63,21 @@ const UserProfile = () => {
 
   // Staked positions (public)
   const { data: positions = [] } = useQuery({
-    queryKey: ["user-positions", profileData?.user_id, profileData?.voter_fingerprint],
+    queryKey: ["user-positions", profileData?.user_id],
     queryFn: async () => {
       if (!profileData) return [];
       if (profileData.user_id) {
         const { data } = await supabase
-          .from("votes")
+          .from("community_staked_votes")
           .select("*, polls!votes_poll_id_fkey(title, slug, status, close_at, winning_option_id, settled_at), poll_options!votes_option_id_fkey(label)")
           .eq("user_id", profileData.user_id)
           .eq("is_staked", true)
           .order("created_at", { ascending: false });
         if (data && data.length > 0) return data;
       }
-      if (!profileData.voter_fingerprint) return [];
-      const { data, error } = await supabase
-        .from("votes")
-        .select("*, polls!votes_poll_id_fkey(title, slug, status, close_at, winning_option_id, settled_at), poll_options!votes_option_id_fkey(label)")
-        .eq("voter_fingerprint", profileData.voter_fingerprint)
-        .eq("is_staked", true)
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data || [];
+      return [];
     },
-    enabled: !!(profileData?.user_id || profileData?.voter_fingerprint),
+    enabled: !!profileData?.user_id,
   });
 
   // Recent comments
@@ -153,7 +147,7 @@ const UserProfile = () => {
             {/* Profile header */}
             <div className="flex items-start gap-4 mb-6">
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-2xl font-bold text-primary shrink-0">
-                {(profileData.display_handle || profileData.full_name)?.[0]?.toUpperCase() || "?"}
+                {profileData.display_handle?.[0]?.toUpperCase() || "?"}
               </div>
               <div>
                 <h1 className="text-2xl font-display font-bold text-foreground">{profileData.display_handle || profileData.username}</h1>

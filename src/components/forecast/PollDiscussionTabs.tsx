@@ -96,7 +96,7 @@ const PollDiscussionTabs = ({ poll, basePath = "/forecast-arena" }: Props) => {
       const userIds = [...new Set(rows.map((r: any) => r.user_id))];
       if (userIds.length === 0) return [];
       const { data: profiles } = await supabase
-        .from("user_profiles")
+        .from("community_profiles")
         .select("user_id, display_handle")
         .in("user_id", userIds);
       const profileMap: Record<string, { display_handle: string }> = {};
@@ -169,30 +169,17 @@ const PollDiscussionTabs = ({ poll, basePath = "/forecast-arena" }: Props) => {
     queryKey: ["poll-holders", poll.id],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("votes")
-        .select("voter_fingerprint, option_id, stake_amount")
+        .from("community_staked_votes")
+        .select("id, option_id, stake_amount, display_handle")
         .eq("poll_id", poll.id)
         .eq("is_staked", true)
         .order("stake_amount", { ascending: false })
         .limit(20);
       if (error) throw error;
 
-      // Get usernames for fingerprints
-      const fps = [...new Set((data || []).map((d) => d.voter_fingerprint))];
-      if (fps.length === 0) return [];
-      const { data: profiles } = await supabase
-        .from("user_profiles")
-        .select("display_handle, voter_fingerprint")
-        .in("voter_fingerprint", fps);
-
-      const profileMap: Record<string, string> = {};
-      (profiles || []).forEach((p: any) => {
-        if (p.voter_fingerprint) profileMap[p.voter_fingerprint] = p.display_handle;
-      });
-
       return (data || []).map((d) => ({
         ...d,
-        username: profileMap[d.voter_fingerprint] || "Anonymous",
+        username: d.display_handle || "Anonymous",
       }));
     },
   });
@@ -201,32 +188,15 @@ const PollDiscussionTabs = ({ poll, basePath = "/forecast-arena" }: Props) => {
   const { data: activity = [] } = useQuery({
     queryKey: ["poll-activity", poll.id],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("votes")
-        .select("id, option_id, voter_fingerprint, is_staked, stake_amount, created_at")
-        .eq("poll_id", poll.id)
-        .order("created_at", { ascending: false })
-        .limit(50);
+      const { data, error } = await supabase.rpc("community_poll_activity", { p_poll_id: poll.id });
       if (error) throw error;
-
-      const fps = [...new Set((data || []).map((d) => d.voter_fingerprint))];
-      if (fps.length === 0) return [];
-      const { data: profiles } = await supabase
-        .from("user_profiles")
-        .select("display_handle, voter_fingerprint")
-        .in("voter_fingerprint", fps);
-
-      const profileMap: Record<string, string> = {};
-      (profiles || []).forEach((p: any) => {
-        if (p.voter_fingerprint) profileMap[p.voter_fingerprint] = p.display_handle;
-      });
 
       const optionMap: Record<string, string> = {};
       poll.poll_options.forEach((o) => (optionMap[o.id] = o.label));
 
       return (data || []).map((d) => ({
         ...d,
-        username: profileMap[d.voter_fingerprint] || "Forecaster",
+        username: d.display_handle || "Forecaster",
         optionLabel: optionMap[d.option_id] || "Unknown",
       }));
     },
@@ -481,7 +451,7 @@ const PollDiscussionTabs = ({ poll, basePath = "/forecast-arena" }: Props) => {
                     ) : (
                       <div className="space-y-1">
                         {optHolders.slice(0, 10).map((h, i) => (
-                          <div key={h.voter_fingerprint + i} className="flex items-center justify-between py-1 px-2 rounded bg-muted/30">
+                          <div key={h.id || i} className="flex items-center justify-between py-1 px-2 rounded bg-muted/30">
                             <div className="flex items-center gap-2">
                               <span className="text-[10px] font-mono text-muted-foreground w-4">{i + 1}</span>
                               <Link to={`/profile/${h.username}`} className="text-xs font-medium text-foreground hover:text-primary">{h.username}</Link>

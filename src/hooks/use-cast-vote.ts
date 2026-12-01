@@ -4,7 +4,7 @@ import { getFingerprint } from "@/lib/fingerprint";
 import { useToast } from "@/hooks/use-toast";
 
 /**
- * Shared anonymous vote engine used by both the economics PollCard and the
+ * Shared authenticated vote engine used by both the economics PollCard and the
  * football MatchPollCard. Reuses the existing `votes` table, `voter_fingerprint`
  * dedupe path, and `increment_vote_count` RPC — one engine, many surfaces.
  */
@@ -16,10 +16,15 @@ export function useCastVote() {
     if (voting) return { success: false };
     setVoting(true);
     try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        toast({ title: "Sign in required", description: "Please sign in to add your voice.", variant: "destructive" });
+        return { success: false };
+      }
       const fp = await getFingerprint();
       const { error } = await supabase
         .from("votes")
-        .insert({ poll_id: pollId, option_id: optionId, voter_fingerprint: fp, user_id: null });
+        .insert({ poll_id: pollId, option_id: optionId, voter_fingerprint: fp, user_id: user.id });
       if (error) {
         if (error.code === "23505") {
           toast({ title: "Already voted", description: "You've already voted in this match.", variant: "destructive" });

@@ -79,7 +79,7 @@ const RegistrationModal = ({ open, onOpenChange, onSuccess, onSwitchToLogin }: R
     try {
       // Check username uniqueness
       const { data: existing } = await supabase
-        .from("user_profiles")
+        .from("community_profiles")
         .select("id")
         .eq("username", username.trim().toLowerCase())
         .maybeSingle();

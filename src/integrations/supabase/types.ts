@@ -954,6 +954,7 @@ export type Database = {
           description: string | null
           icon: string | null
           id: string
+          is_public: boolean
           kind: string
           name: string
           slug: string
@@ -967,6 +968,7 @@ export type Database = {
           description?: string | null
           icon?: string | null
           id?: string
+          is_public?: boolean
           kind?: string
           name: string
           slug: string
@@ -979,6 +981,7 @@ export type Database = {
           description?: string | null
           icon?: string | null
           id?: string
+          is_public?: boolean
           kind?: string
           name?: string
           slug?: string
@@ -994,6 +997,7 @@ export type Database = {
           flag_emoji: string | null
           id: string
           is_live: boolean
+          is_public: boolean
           name: string
           sort_order: number
         }
@@ -1004,6 +1008,7 @@ export type Database = {
           flag_emoji?: string | null
           id?: string
           is_live?: boolean
+          is_public?: boolean
           name: string
           sort_order?: number
         }
@@ -1013,6 +1018,7 @@ export type Database = {
           flag_emoji?: string | null
           id?: string
           is_live?: boolean
+          is_public?: boolean
           name?: string
           sort_order?: number
         }
@@ -3340,6 +3346,66 @@ export type Database = {
       }
     }
     Views: {
+      community_profiles: {
+        Row: {
+          country: string | null
+          created_at: string | null
+          display_handle: string | null
+          id: string | null
+          occupation: string | null
+          user_id: string | null
+          username: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          country?: string | null
+          created_at?: string | null
+          display_handle?: string | null
+          id?: string | null
+          occupation?: string | null
+          user_id?: string | null
+          username?: string | null
+        }
+        Update: {
+          country?: string | null
+          created_at?: string | null
+          display_handle?: string | null
+          id?: string | null
+          occupation?: string | null
+          user_id?: string | null
+          username?: string | null
+        }
+        Relationships: []
+      }
+      community_staked_votes: {
+        Row: {
+          created_at: string | null
+          display_handle: string | null
+          id: string | null
+          is_staked: boolean | null
+          option_id: string | null
+          poll_id: string | null
+          stake_amount: number | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "votes_option_id_fkey"
+            columns: ["option_id"]
+            isOneToOne: false
+            referencedRelation: "poll_options"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "votes_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "polls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leaderboard_view: {
         Row: {
           active_positions: number | null
@@ -3454,6 +3520,17 @@ export type Database = {
       cancel_listing_atomic: {
         Args: { p_listing_id: string; p_seller_id: string }
         Returns: Json
+      }
+      community_poll_activity: {
+        Args: { p_poll_id: string }
+        Returns: {
+          created_at: string
+          display_handle: string
+          id: string
+          is_staked: boolean
+          option_id: string
+          stake_amount: number
+        }[]
       }
       create_listing_atomic: {
         Args: {
@@ -3660,6 +3737,10 @@ export type Database = {
       score_ai_predictions_for_poll: {
         Args: { p_poll_id: string; p_winning_option_id: string }
         Returns: Json
+      }
+      selected_security_is_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
       }
     }
     Enums: {

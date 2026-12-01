@@ -8,6 +8,6 @@
 
 # Selected security fixes
 
-- [ ] Restrict private records and replace unrestricted rules on the 25 selected tables.
-- [ ] Preserve public discovery, profiles, and legitimate submissions.
-- [ ] Verify access controls and update only the selected findings.
+- [x] Restrict private records and replace unrestricted rules on the 25 selected tables.
+- [x] Preserve public discovery, profiles, and legitimate submissions.
+- [x] Verify access controls and update only the selected findings.

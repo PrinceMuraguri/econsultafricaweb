@@ -10,6 +10,13 @@ describe("selected private-record access controls", () => {
     });
   }
 
+  for (const table of ["pa_feature_flags", "pa_poll_questions", "pa_poll_question_options", "pa_prize_pools", "pa_ranking_entries", "pa_countries", "pa_categories", "pa_daily_questions", "pa_index_points", "listings"]) {
+    it(`retains permitted public discovery in ${table}`, async () => {
+      const { error } = await (supabase as any).from(table).select("*").limit(1);
+      expect(error).toBeNull();
+    });
+  }
+
   it("excludes private contact and device fields from community profiles", async () => {
     const { data, error } = await supabase.from("community_profiles").select("*").limit(1);
     expect(error).toBeNull();

@@ -11,7 +11,7 @@ export default function HisaniQuestionnaire() {
       <iframe
         src="/questionnaires/hisani.html"
         title="Hisani Developer Cohort preliminary technical and data access questionnaire"
-        className="h-full w-full border-0"
+        className="block h-full w-full border-0"
       />
     </main>
   );

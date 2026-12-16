@@ -29,6 +29,7 @@ const Navbar = () => {
   const [loginOpen, setLoginOpen] = useState(false);
 
   const isLoggedIn = !!user;
+  const isForecastArena = location.pathname.startsWith("/forecast-arena");
 
   // Close modals when user becomes authenticated — prevents orphaned overlays
   useEffect(() => {
@@ -116,7 +117,7 @@ const Navbar = () => {
                   <LogOut className="w-3.5 h-3.5" /> Sign Out
                 </Button>
               </>
-            ) : (
+            ) : isForecastArena ? (
               <>
                 <Button variant="ghost" size="sm" onClick={() => setLoginOpen(true)} className="gap-1">
                   <LogIn className="w-3.5 h-3.5" /> Sign In
@@ -125,7 +126,7 @@ const Navbar = () => {
                   Join Now
                 </Button>
               </>
-            )}
+            ) : null}
 
           </div>
 
@@ -160,7 +161,7 @@ const Navbar = () => {
                       <LogOut className="w-3.5 h-3.5" /> Sign Out
                     </Button>
                   </>
-                ) : (
+                ) : isForecastArena ? (
                   <div className="flex gap-2 mt-2">
                     <Button variant="outline" size="sm" onClick={() => { setLoginOpen(true); setMobileOpen(false); }} className="flex-1 gap-1">
                       <LogIn className="w-3.5 h-3.5" /> Sign In
@@ -169,7 +170,7 @@ const Navbar = () => {
                       Join Now
                     </Button>
                   </div>
-                )}
+                ) : null}
               </div>
             </motion.div>
           )}

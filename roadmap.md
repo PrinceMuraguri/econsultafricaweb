@@ -19,3 +19,8 @@
 - [x] Simplified menu and updated footer; former homepage kept at `/economic-intelligence`.
 - [x] Contact form saves messages to Inquiries and emails the project owner; used by "Register Your Interest".
 - [x] Page titles, descriptions, sitemap updated; checked on desktop and mobile.
+
+# About page repositioning
+
+- [x] Rebuild the About page around the Intelligence Marketplace: problem, approach, four pillars, products, audiences, philosophy, people, closing.
+- [x] Keep founder, team and advisor information unchanged; check on desktop and phone sizes.

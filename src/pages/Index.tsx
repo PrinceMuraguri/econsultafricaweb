@@ -130,7 +130,7 @@ const Index = () => {
         <div className="container-page">
           <div className="mb-12 max-w-2xl">
             <p className="mb-4 font-mono text-xs uppercase tracking-widest text-gold">Our courses</p>
-            <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">Four courses. One available today.</h2>
+            <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">We have something for everyone</h2>
             <p className="text-lg leading-relaxed text-muted-foreground">
               Gĩkũyũ Online Classes is live and open to learners now. Economics Made Fun, AI for Work and
               Monitoring &amp; Evaluation are in development.

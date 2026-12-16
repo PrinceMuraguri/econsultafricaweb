@@ -16,7 +16,7 @@ export default {
       fontFamily: {
         display: ['"Schibsted Grotesk"', 'sans-serif'],
         body: ['"Instrument Sans"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        mono: ['"Hepta Slab"', 'Georgia', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",

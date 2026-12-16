@@ -116,8 +116,11 @@
     letter-spacing: -0.04em;
   }
 
+  /* Label and figure face: the `mono` font token is an editorial slab, not a monospace */
+  .font-mono,
   .font-mono-data {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Hepta Slab', Georgia, serif;
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   .container-page {

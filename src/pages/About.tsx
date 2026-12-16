@@ -17,7 +17,7 @@ const fadeUp = {
 const team = [
   {
     name: "Prince Muraguri", role: "Founder & CEO", initials: "PM",
-    bio: "Prince Muraguri is the Founder and Chief Economist of Econsult Africa. His career spans research, policy, and data analysis at leading institutions including CEGA (UC Berkeley), J-PAL Africa, and the Pharo Foundation, where he contributed to large-scale research programs, monitoring systems, and policy-relevant analysis across the continent.\n\n\n\n\nHe specializes in translating complex macroeconomic trends into clear, decision-focused intelligence for leaders navigating dynamic and uncertain environments. His approach combines rigorous analytical foundations with practical interpretation, helping organizations move from data to strategy with confidence.\n\n\n\n\nPrince holds a Master's degree in Economics and Finance from the Universidad de Navarra in Spain; a MicroMasters in Data, Economics, and Development Policy from the Massachusetts Institute of Technology (MIT); and a Bachelor's degree in Financial Economics from Strathmore University in Nairobi.",
+    bio: "Founder and CEO of Econsult Africa.",
     featured: true,
   },
   {
@@ -33,7 +33,7 @@ const About = () => {
     <Layout>
       <SEO
         title="About Econsult Africa — Team & Mission"
-        description="Econsult Africa is an Intelligence Marketplace developing digital educational products and self-paced learning experiences, built on economic intelligence."
+        description="Econsult Africa is an Intelligence Marketplace building digital courses and AI-powered learning platforms, founded by Prince Muraguri: economist, educator and technology builder."
         path="/about"
       />
       {/* Hero */}
@@ -100,17 +100,37 @@ const About = () => {
           {/* Founder Feature */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
             className="bg-background rounded-lg border border-border p-8 md:p-12 card-shadow mb-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
               <div className="flex flex-col items-center md:items-start">
                 <img src={princeMuraguriImg} alt="Prince Muraguri" className="w-28 h-28 rounded-full object-cover mb-4" />
               </div>
               <div className="md:col-span-3">
                 <p className="font-mono text-xs text-gold uppercase tracking-widest mb-2">Founder & CEO</p>
                 <h3 className="font-display font-bold text-2xl text-foreground mb-4">Prince Muraguri</h3>
-                <div className="text-muted-foreground leading-relaxed space-y-4">
-                  <p>Prince Muraguri is the Founder and Chief Economist of Econsult Africa. His career spans research, policy, and data analysis at leading institutions including CEGA (UC Berkeley), J-PAL Africa, and the Pharo Foundation, where he contributed to large-scale research programs, monitoring systems, and policy-relevant analysis across the continent.</p>
-                  <p>He specializes in translating complex macroeconomic trends into clear, decision-focused intelligence for leaders navigating dynamic and uncertain environments. His approach combines rigorous analytical foundations with practical interpretation, helping organizations move from data to strategy with confidence.</p>
-                  <p>Prince holds a Master's degree in Economics and Finance from the Universidad de Navarra in Spain; a MicroMasters in Data, Economics, and Development Policy from the Massachusetts Institute of Technology (MIT); and a Bachelor's degree in Financial Economics from Strathmore University in Nairobi.</p>
+                <div className="text-muted-foreground leading-relaxed space-y-5">
+                  <p className="text-foreground font-medium">
+                    Prince Muraguri is the Founder and CEO of Econsult Africa, an Intelligence Marketplace developing digital educational products, AI-powered learning platforms and practical technology solutions.
+                  </p>
+                  <p>
+                    His professional journey began in economics, with experience spanning economic research, policy analysis, impact evaluation and development programmes. Over the years, he has worked with organisations including the International Monetary Fund (IMF), the Center for Effective Global Action (CEGA) at UC Berkeley, J-PAL Africa, TaRL Africa, the Pharo Foundation and the Navarra Center for International Development.
+                  </p>
+                  <p>
+                    His work has included contributing to large-scale education research in Zambia, supporting economic research across East Africa, developing organisation-wide monitoring systems across four countries, and translating complex economic and research findings into practical insights for policymakers, institutions and businesses. He has also contributed to research on Kenya's economy, financial markets and development, and currently lectures in Development and Behavioural Economics at Strathmore University.
+                  </p>
+                  <p>
+                    More recently, Prince has returned to a childhood passion: software development. The rapid advancement of artificial intelligence has opened up new possibilities, allowing him to combine his background in economics and education with the ability to design, build and scale digital products. Through Econsult Africa, he is personally building a growing portfolio of learning platforms and technology-driven products: Gĩkũyũ Online Classes, which is already available, with AI for Work, Economics Made Fun and Monitoring & Evaluation in development. His work also includes AI advisory, exploring how organisations can use artificial intelligence to improve the way they work.
+                  </p>
+                  <blockquote className="border-l-2 border-gold pl-5 py-1 text-foreground">
+                    <p className="font-display font-semibold text-lg leading-snug mb-2">
+                      At the heart of this journey is a simple combination: a teacher's instinct to make knowledge accessible and a technologist's curiosity to build new ways of delivering it.
+                    </p>
+                    <p className="text-muted-foreground">
+                      Whether explaining economics, teaching a language or developing an AI-powered learning experience, Prince is interested in turning complex ideas into practical, engaging experiences that people can use.
+                    </p>
+                  </blockquote>
+                  <p>
+                    Prince holds a Master's degree in Economics and Finance from the University of Navarra in Spain, a MicroMasters in Data, Economics, and Design of Policy from MIT, and a Bachelor's degree in Financial Economics from Strathmore University.
+                  </p>
                 </div>
               </div>
             </div>

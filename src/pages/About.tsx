@@ -3,6 +3,7 @@ import princeMuraguriImg from "@/assets/prince-muraguri.png";
 import paoloImg from "@/assets/paolo-avitabile.jfif";
 import pedroImg from "@/assets/pedro-zorzano.jfif";
 import mosesImg from "@/assets/moses-macharia.jpeg";
+import yuriAsset from "@/assets/yuri-zambarakji.png.asset.json";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";
@@ -25,6 +26,12 @@ const team = [
     bio: "Moses brings rigorous analytical capability to Econsult Africa's research output, specializing in fiscal policy, trade dynamics, and sector-level economic modelling across East African markets.",
     featured: false,
     img: mosesImg,
+  },
+  {
+    name: "Yuri Zambarakji", role: "Digital Marketing Specialist", initials: "YZ",
+    bio: "Product builder with over ten years of experience in product development, from scaling software startups, including MeetFox (acquired by Brevo), to product strategy in technology consulting. Brings expertise in AI prototyping, agentic workflows and LLM evaluation.",
+    featured: false,
+    img: yuriAsset.url,
   },
 ];
 

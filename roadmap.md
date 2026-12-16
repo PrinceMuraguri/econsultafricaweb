@@ -11,3 +11,11 @@
 - [x] Restrict private records and replace unrestricted rules on the 25 selected tables.
 - [x] Preserve public discovery, profiles, and legitimate submissions.
 - [x] Verify access controls and update only the selected findings.
+
+# Intelligence Marketplace refresh
+
+- [x] New homepage: positioning, what we do, four course cards with status.
+- [x] Course pages for Gĩkũyũ Online Classes, Economics Made Fun, AI for Work, Monitoring & Evaluation, plus `/courses`.
+- [x] Simplified menu and updated footer; former homepage kept at `/economic-intelligence`.
+- [x] Contact form saves messages to Inquiries and emails the project owner; used by "Register Your Interest".
+- [x] Page titles, descriptions, sitemap updated; checked on desktop and mobile.

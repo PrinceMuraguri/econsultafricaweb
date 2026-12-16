@@ -1,12 +1,19 @@
 # Econsult Africa
 
-> Strategic economic intelligence for African markets. Real-time sentiment aggregation, capital-weighted prediction markets, and decision-grade research across 10+ African economies.
+> Econsult Africa is an Intelligence Marketplace developing digital educational products and self-paced learning experiences.
 
-Econsult Africa publishes macroeconomic research, runs Forecast Arena (a human + AI economic forecasting arena for Africa), and sells country outlooks and sector briefs through an Intelligence Marketplace. The flagship product is the Kenya 2026 Economic Outlook.
+The course portfolio is Gĩkũyũ Online Classes (available at https://gikuyuonlineclasses.com/), Economics Made Fun, AI for Work, and Monitoring & Evaluation (all three in development). Econsult Africa also publishes macroeconomic research, runs Forecast Arena (a human + AI economic forecasting arena for Africa), and sells country outlooks and sector briefs through an Intelligence Marketplace. The flagship product is the Kenya 2026 Economic Outlook.
 
 ## Pages
 
-- [Forecast Arena](/): Free human + AI sentiment aggregation on African economic outcomes.
+- [Home](/): Econsult Africa as an Intelligence Marketplace and its four courses.
+- [Our Courses](/courses): The course portfolio and what is available today.
+- [Gĩkũyũ Online Classes](/courses/gikuyu-online-classes): Self-paced Gĩkũyũ (Kikuyu) learning platform. Available now.
+- [Economics Made Fun](/courses/economics-made-fun): Accessible, real-world economics. In development.
+- [AI for Work](/courses/ai-for-work): Seven-module programme from AI curiosity to AI capability. In development.
+- [Monitoring & Evaluation](/courses/monitoring-and-evaluation): Theory of Change, monitoring, evaluation and evidence. In development.
+- [Economic Intelligence](/economic-intelligence): Country outlooks, briefings and advisory work.
+- [Forecast Arena](/forecast-arena): Free human + AI sentiment aggregation on African economic outcomes.
 - [Forecast Arena PRO](/forecast-arena-pro): Capital-weighted prediction markets on African macro events.
 - [Kenya 2026 Outlook](/kenya-2026): 120+ page macroeconomic outlook for Kenya in 2026.
 - [Intelligence Marketplace](/intelligence-marketplace): Country reports, sector briefs, and audience notes.

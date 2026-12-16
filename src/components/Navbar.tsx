@@ -8,33 +8,18 @@ import RegistrationModal from "@/components/auth/RegistrationModal";
 import LoginModal from "@/components/auth/LoginModal";
 import NotificationBell from "@/components/NotificationBell";
 import logo from "@/assets/econsult-africa-logo.png";
-import { PRO_ENABLED } from "@/lib/features"; // Pro flag: gates Pro nav link
 
-// Pro flag: the Pro entry is only included in navLinks when PRO_ENABLED is true.
-const navLinks = PRO_ENABLED
-  ? [
-      { label: "Why Econsult", href: "/why-econsult" },
-      { label: "Forecast Arena", href: "/forecast-arena" },
-      { label: "Polls", href: "/polls" },
-      { label: "Forecast Arena", href: "/forecast-arena-pro", isPro: true },
-      { label: "Leaderboard", href: "/leaderboard" },
-      { label: "AI Council API", href: "/api-docs" },
-      { label: "Shop", href: "/intelligence-marketplace" },
-      { label: "Insights", href: "/insights" },
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-    ]
-  : [
-      { label: "Why Econsult", href: "/why-econsult" },
-      { label: "Forecast Arena", href: "/forecast-arena" },
-      { label: "Polls", href: "/polls" },
-      { label: "Leaderboard", href: "/leaderboard" },
-      { label: "AI Council API", href: "/api-docs" },
-      { label: "Shop", href: "/intelligence-marketplace" },
-      { label: "Insights", href: "/insights" },
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-    ];
+// Primary navigation for the Intelligence Marketplace positioning. Economic intelligence
+// pages (Forecast Arena, Polls, Insights, reports) are reached from the footer and homepage.
+const navLinks: { label: string; href: string; isPro?: boolean }[] = [
+  { label: "Home", href: "/" },
+  { label: "Our Courses", href: "/courses" },
+  { label: "About Econsult", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+const isActiveLink = (pathname: string, href: string) =>
+  href === "/courses" ? pathname.startsWith("/courses") : pathname === href;
 
 const Navbar = () => {
   const location = useLocation();
@@ -64,7 +49,7 @@ const Navbar = () => {
                 className={`text-[11px] font-medium px-2.5 py-1 rounded-full whitespace-nowrap transition-colors ${
                   link.isPro
                     ? location.pathname.startsWith("/forecast-arena-pro") ? "bg-primary text-primary-foreground font-bold" : "text-muted-foreground hover:bg-muted"
-                    : location.pathname === link.href ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
+                    : isActiveLink(location.pathname, link.href) ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
                 }`}>
                 {link.label}{link.isPro && <span className="ml-0.5 text-[10px] font-black text-amber-500">PRO</span>}
               </Link>
@@ -100,7 +85,7 @@ const Navbar = () => {
               ) : (
                 <Link key={link.href} to={link.href}
                   className={`text-sm font-medium transition-colors duration-200 whitespace-nowrap inline-flex items-center gap-1 ${
-                    location.pathname === link.href ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                    isActiveLink(location.pathname, link.href) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}>
                   {link.label === "Shop" && <ShoppingCart className="w-3.5 h-3.5" />}
                   {link.label}
@@ -156,7 +141,7 @@ const Navbar = () => {
               <div className="container-page py-4 flex flex-col gap-3">
                 {navLinks.map((link) => (
                   <Link key={link.href} to={link.href} onClick={() => setMobileOpen(false)}
-                    className={`text-sm font-medium py-2 ${location.pathname === link.href ? "text-primary" : "text-muted-foreground"}`}>
+                    className={`text-sm font-medium py-2 ${isActiveLink(location.pathname, link.href) ? "text-primary" : "text-muted-foreground"}`}>
                     {link.label}
                   </Link>
                 ))}

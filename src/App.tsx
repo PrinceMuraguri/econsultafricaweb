@@ -10,6 +10,12 @@ import ScrollToTop from "@/components/ScrollToTop";
 import ForecastArena from "./pages/ForecastArena.tsx";
 import OurPhilosophy from "./pages/OurPhilosophy.tsx";
 import Index from "./pages/Index.tsx";
+import EconomicIntelligence from "./pages/EconomicIntelligence.tsx";
+import Courses from "./pages/Courses.tsx";
+import GikuyuOnlineClasses from "./pages/courses/GikuyuOnlineClasses.tsx";
+import EconomicsMadeFun from "./pages/courses/EconomicsMadeFun.tsx";
+import AIForWork from "./pages/courses/AIForWork.tsx";
+import MonitoringEvaluation from "./pages/courses/MonitoringEvaluation.tsx";
 import Kenya2026 from "./pages/Kenya2026.tsx";
 import IntelligenceMarketplace from "./pages/IntelligenceMarketplace.tsx";
 import Insights from "./pages/Insights.tsx";
@@ -67,6 +73,12 @@ const App = () => (
             <DemoOnboardingModal />
             <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/courses" element={<Courses />} />
+              <Route path="/courses/gikuyu-online-classes" element={<GikuyuOnlineClasses />} />
+              <Route path="/courses/economics-made-fun" element={<EconomicsMadeFun />} />
+              <Route path="/courses/ai-for-work" element={<AIForWork />} />
+              <Route path="/courses/monitoring-and-evaluation" element={<MonitoringEvaluation />} />
+              <Route path="/economic-intelligence" element={<EconomicIntelligence />} />
               <Route path="/why-econsult" element={<OurPhilosophy />} />
               <Route path="/forecast-arena" element={<ForecastArena />} />
               <Route path="/polls/*" element={<PollsRoutes />} />

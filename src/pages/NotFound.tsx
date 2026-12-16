@@ -13,7 +13,7 @@ const NotFound = () => {
           The page you're looking for doesn't exist or has been moved.
         </p>
         <Button variant="hero" size="lg" className="hover-sink" asChild>
-          <Link to="/">Return to the Briefing Room</Link>
+          <Link to="/">Return to the homepage</Link>
         </Button>
       </div>
     </div>

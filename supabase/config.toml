@@ -51,3 +51,5 @@ project_id = "iysutjnviccsgygpiqfe"
     verify_jwt = false
   [functions.set-platform-mode]
     verify_jwt = true
+  [functions.contact-inquiry]
+    verify_jwt = false

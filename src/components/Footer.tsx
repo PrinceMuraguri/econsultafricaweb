@@ -1,23 +1,30 @@
 import { Link } from "react-router-dom";
 import logo from "@/assets/econsult-africa-logo.png";
+import { courses } from "@/data/courses";
 
 const footerLinks = [
   {
-    title: "Intelligence",
+    title: "Our Courses",
+    links: courses.map((course) => ({ label: course.name, href: course.path })),
+  },
+  {
+    title: "Econsult",
     links: [
-      { label: "Forecast Arena", href: "/" },
-      { label: "Kenya 2026 Outlook", href: "/kenya-2026" },
-      { label: "Intelligence Marketplace", href: "/intelligence-marketplace" },
-      { label: "Sample Report", href: "/sample-report" },
+      { label: "Home", href: "/" },
+      { label: "All Courses", href: "/courses" },
+      { label: "About Econsult", href: "/about" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
-    title: "Explore",
+    title: "Economic Intelligence",
     links: [
-      { label: "Why Econsult", href: "/why-econsult" },
+      { label: "Economic Intelligence", href: "/economic-intelligence" },
       { label: "Insights & Media", href: "/insights" },
-      { label: "About Us", href: "/about" },
-      { label: "Contact", href: "/contact" },
+      { label: "Forecast Arena", href: "/forecast-arena" },
+      { label: "Polls", href: "/polls" },
+      { label: "Reports & Briefs", href: "/intelligence-marketplace" },
+      { label: "Kenya 2026 Outlook", href: "/kenya-2026" },
     ],
   },
 ];
@@ -33,13 +40,13 @@ const Footer = () => {
   return (
     <footer className="border-t border-border bg-muted/50">
       <div className="container-page py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12">
+          <div className="sm:col-span-2">
             <Link to="/" className="flex items-center gap-2">
               <img src={logo} alt="Econsult Africa" className="h-14 w-auto" />
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">
-              Strategic economic intelligence for African markets. Real-time sentiment. Collective intelligence from the ground.
+              Econsult Africa is an Intelligence Marketplace developing digital educational products and self-paced learning experiences.
             </p>
             <div className="mt-6 flex gap-4">
               {socialLinks.map((social) => (

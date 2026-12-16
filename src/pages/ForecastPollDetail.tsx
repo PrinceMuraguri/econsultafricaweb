@@ -32,7 +32,7 @@ const ForecastPollDetail = () => {
       <Layout>
         <div className="container-page max-w-3xl pt-24 text-center">
           <h2 className="text-2xl font-bold text-foreground mb-4">Poll not found</h2>
-          <Link to="/" className="text-primary hover:text-accent transition-colors">← Back to Forecast Arena</Link>
+          <Link to="/forecast-arena" className="text-primary hover:text-accent transition-colors">← Back to Forecast Arena</Link>
         </div>
       </Layout>
     );

@@ -33,7 +33,7 @@ const About = () => {
     <Layout>
       <SEO
         title="About Econsult Africa — Team & Mission"
-        description="Econsult Africa is a strategic economic intelligence firm translating macro trends into actionable decisions for organisations operating across African markets."
+        description="Econsult Africa is an Intelligence Marketplace developing digital educational products and self-paced learning experiences, built on economic intelligence."
         path="/about"
       />
       {/* Hero */}
@@ -42,10 +42,10 @@ const About = () => {
           <div className="max-w-3xl">
             <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={0} className="font-mono text-xs text-gold uppercase tracking-widest mb-4">About</motion.p>
             <motion.h1 initial="hidden" animate="visible" variants={fadeUp} custom={1} className="text-4xl md:text-5xl font-bold text-foreground leading-[1.1] mb-6">
-              We exist because African markets deserve better economic intelligence.
+              We make specialised knowledge accessible, practical and engaging.
             </motion.h1>
             <motion.p initial="hidden" animate="visible" variants={fadeUp} custom={2} className="text-lg text-muted-foreground leading-relaxed">
-              Econsult Africa is an Africa-focused economic intelligence and sentiment aggregation firm. We translate macroeconomic signals into strategic clarity — surfacing collective expectations from the ground to help organizations shaping the continent's future make better decisions.
+              Econsult Africa is an Intelligence Marketplace developing digital educational products and self-paced online courses. We began as an Africa-focused economic intelligence firm, translating macroeconomic signals into strategic clarity, and that analytical grounding now shapes how we build courses in language, economics, artificial intelligence and programme evaluation.
             </motion.p>
           </div>
         </div>

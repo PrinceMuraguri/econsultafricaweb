@@ -44,6 +44,8 @@
     --sidebar-ring: 226 55% 49%;
 
     /* Custom tokens */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
     --gold: 13 88% 63%;
     --gold-foreground: 0 0% 100%;
     --surface-elevated: 0 0% 100%;
@@ -77,6 +79,8 @@
     --input: 220 20% 95% / 0.1;
     --ring: 226 55% 60%;
     --surface-elevated: 224 25% 15%;
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
     --gold: 13 88% 63%;
     --gold-foreground: 0 0% 100%;
 

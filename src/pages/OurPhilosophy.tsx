@@ -145,7 +145,7 @@ const OurPhilosophy = () => {
                 className="flex flex-col sm:flex-row gap-4 mb-4">
                 
                 <Button variant="hero" size="lg" className="hover-sink" asChild>
-                  <Link to="/">Explore the Forecast Arena <ArrowRight className="ml-1" /></Link>
+                  <Link to="/forecast-arena">Explore the Forecast Arena <ArrowRight className="ml-1" /></Link>
                 </Button>
                 <Button variant="hero-outline" size="lg" className="hover-sink" asChild>
                   <Link to="/intelligence-marketplace">Browse Intelligence Products</Link>
@@ -449,7 +449,7 @@ const OurPhilosophy = () => {
               </motion.div>
               <motion.div variants={fadeUp} custom={4}>
                 <Button variant="gold" size="lg" className="hover-sink" asChild>
-                  <Link to="/">Enter the Arena <ArrowRight className="ml-1" /></Link>
+                  <Link to="/forecast-arena">Enter the Arena <ArrowRight className="ml-1" /></Link>
                 </Button>
               </motion.div>
             </motion.div>
